@@ -13,12 +13,12 @@ EVAL_DIR = SCRIPT_DIR.parent
 STORYMATE_DIR = EVAL_DIR.parent
 sys.path.insert(0, str(STORYMATE_DIR))
 
-from utils import find_embedding_base_path, initialize_chroma_db, normalize_name  # noqa: E402
+from utils import EMBEDDING_DIR, find_embedding_base_path, initialize_chroma_db  # noqa: E402
 
 DATA_DIR = EVAL_DIR / "data"
 RESULTS_DIR = EVAL_DIR / "results"
 DEFAULT_INPUT = DATA_DIR / "김첨지_검색기_평가셋_v1.xlsx"
-DEFAULT_OUTPUT = RESULTS_DIR / "retriever_eval_results.jsonl"
+DEFAULT_OUTPUT = RESULTS_DIR / "retriever_eval_results_bge_m3.jsonl"
 
 DOC_DB_NAMES = {
     "doc1": "전문_chroma_db",
@@ -149,26 +149,10 @@ def load_evalset(path: Path) -> tuple[list[dict], dict[str, dict[str, int]], dic
     return queries, qrels, corpus
 
 
-def find_named_embedding_base_path(book_title: str, character_name: str, embedding_dir_name: str) -> Path:
-    normalized_character_name = normalize_name(character_name)
-    candidate_paths = [
-        STORYMATE_DIR / book_title / character_name / "data" / embedding_dir_name,
-        STORYMATE_DIR / book_title / normalized_character_name / "data" / embedding_dir_name,
-        STORYMATE_DIR / book_title / "data" / embedding_dir_name,
-    ]
-
-    for path in candidate_paths:
-        if path.is_dir():
-            return path
-
-    raise FileNotFoundError(f"임베딩 데이터 경로를 찾을 수 없습니다: {candidate_paths[0]}")
-
-
 def build_databases(book_title: str, character_name: str, include_doc4: bool, embedding_dir_name: str | None = None):
-    if embedding_dir_name:
-        base_path = find_named_embedding_base_path(book_title, character_name, embedding_dir_name)
-    else:
-        base_path = Path(find_embedding_base_path(str(STORYMATE_DIR), book_title, character_name))
+    base_path = Path(find_embedding_base_path(
+        str(STORYMATE_DIR), book_title, character_name, directory_name=embedding_dir_name or EMBEDDING_DIR
+    ))
     databases = {}
 
     for doc_id, db_name in DOC_DB_NAMES.items():
@@ -377,7 +361,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="김첨지 검색기 평가 스크립트")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--summary-output", type=Path, default=RESULTS_DIR / "retriever_eval_summary.json")
+    parser.add_argument("--summary-output", type=Path, default=RESULTS_DIR / "retriever_eval_summary_bge_m3.json")
     parser.add_argument("--book-title", default="운수좋은날")
     parser.add_argument("--character-name", default="김첨지")
     parser.add_argument("--k", type=int, default=5)
@@ -385,7 +369,7 @@ def parse_args():
     parser.add_argument("--k-values", type=int, nargs="+", default=[1, 3, 5])
     parser.add_argument("--limit", type=int)
     parser.add_argument("--include-doc4", action="store_true", help="예상질문(doc4) Chroma DB도 검색 대상에 포함합니다.")
-    parser.add_argument("--embedding-dir-name", help="기본 data/embedding 대신 사용할 Chroma 디렉토리 이름입니다.")
+    parser.add_argument("--embedding-dir-name", help=f"{EMBEDDING_DIR} 대신 사용할 BGE-M3 인덱스 디렉터리 이름입니다.")
     return parser.parse_args()
 
 

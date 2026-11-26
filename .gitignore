@@ -18,6 +18,9 @@ chat_history.json
 storymate/**/data/embedding/
 storymate/**/data/embedding_metadata/
 storymate/**/data/chunk_experiments/
+storymate/**/data/embedding_bge_m3/
+storymate/**/data/embedding_metadata_bge_m3/
+storymate/**/data/chunk_experiments_bge_m3/
 
 # OS/editor
 .DS_Store

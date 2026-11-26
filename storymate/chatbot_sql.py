@@ -7,33 +7,29 @@ from character import character_prompts
 # .env 파일 로드
 load_dotenv()
 
-# 환경 변수 가져오기
-DB_HOST = os.getenv("DB_HOST")
-DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-DB_NAME = os.getenv("DB_NAME")
-DB_CHARSET = os.getenv("DB_CHARSET", "utf8mb4")  # 기본값 utf8mb4
-
-# MariaDB 연결 함수
 def get_db_connection():
+    db_user = os.getenv("DB_USER")
+    db_password = os.getenv("DB_PASSWORD")
     missing_envs = [
-        name for name, value in {
-            "DB_HOST": DB_HOST,
-            "DB_USER": DB_USER,
-            "DB_PASSWORD": DB_PASSWORD,
-            "DB_NAME": DB_NAME,
-        }.items()
-        if not value
+        name for name, value in (("DB_USER", db_user), ("DB_PASSWORD", db_password)) if not value
     ]
     if missing_envs:
-        raise ValueError(f"DB 환경변수가 누락되었습니다: {', '.join(missing_envs)}")
+        raise ValueError(f"MySQL 환경변수가 누락되었습니다: {', '.join(missing_envs)}")
+
+    try:
+        port = int(os.getenv("DB_PORT", "3306"))
+    except ValueError:
+        raise ValueError("DB_PORT는 1~65535 사이의 정수여야 합니다.") from None
+    if not 1 <= port <= 65535:
+        raise ValueError("DB_PORT는 1~65535 사이의 정수여야 합니다.")
 
     return pymysql.connect(
-        host=DB_HOST,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        database=DB_NAME,
-        charset=DB_CHARSET,
+        host=os.getenv("DB_HOST", "127.0.0.1"),
+        port=port,
+        user=db_user,
+        password=db_password,
+        database=os.getenv("DB_NAME", "chatdb"),
+        charset=os.getenv("DB_CHARSET", "utf8mb4"),
         cursorclass=pymysql.cursors.DictCursor
     )
 
@@ -48,7 +44,6 @@ from utils import (
 )
 from template import get_character_template
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 logger = logging.getLogger(__name__)
 
@@ -66,8 +61,6 @@ class ChatBot:
         if not resolved_character_name:
             raise ValueError(f"'{book_title}'의 '{character_name}' 캐릭터 정보를 찾을 수 없습니다.")
 
-        # 2) DB 경로 설정
-        base_path = find_embedding_base_path(BASE_DIR, resolved_book_title, resolved_character_name)
         self.character_name = resolved_character_name
         self.book_title = resolved_book_title
         self.retrieval_mode = retrieval_mode
@@ -83,6 +76,7 @@ class ChatBot:
                 character_name=resolved_character_name,
             )
         elif retrieval_mode == "default":
+            base_path = find_embedding_base_path(BASE_DIR, resolved_book_title, resolved_character_name)
             self.q_db = initialize_chroma_db(f"{base_path}/예상질문_chroma_db")
             self.e_db = initialize_chroma_db(f"{base_path}/인물평가_chroma_db")
             self.n_db = initialize_chroma_db(f"{base_path}/전문_chroma_db")
@@ -97,7 +91,7 @@ class ChatBot:
 
         # 4) 템플릿 & LLM
         self.prompt_template = get_character_template(resolved_book_title, resolved_character_name)
-        self.llm = initialize_llm(model_name="gpt-4o")
+        self.llm = initialize_llm()
 
         # 5) 체인 결합 (PromptTemplate → LLM → StrOutputParser)
         self.chain = self.prompt_template | self.llm | StrOutputParser()
@@ -107,48 +101,28 @@ class ChatBot:
 
     # ✅ DB에서 대화 기록 불러오기
     def load_chat_history(self, session_id):
-        """
-        특정 session_id의 대화 기록을 MariaDB에서 불러옴
-        """
-        conn = None
-        try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            cursor.execute("SELECT role, content FROM conversations WHERE session_id = %s ORDER BY created_at", (session_id,))
-            return cursor.fetchall()
-        finally:
-            if conn:
-                conn.close()
-
-
-
-    # ✅ DB에 대화 기록 저장
-    def save_chat_history(self, session_id, role, content):
-        """
-        MariaDB에 새로운 대화 내용을 저장
-        """
-        conn = None
-        try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
+        """특정 세션의 대화 기록을 MySQL에서 불러옵니다."""
+        with get_db_connection() as conn, conn.cursor() as cursor:
             cursor.execute(
+                "SELECT role, content FROM conversations WHERE session_id = %s ORDER BY created_at, id",
+                (session_id,),
+            )
+            return cursor.fetchall()
+
+    def _save_messages(self, session_id, messages):
+        with get_db_connection() as conn, conn.cursor() as cursor:
+            cursor.executemany(
                 "INSERT INTO conversations (session_id, role, content) VALUES (%s, %s, %s)",
-                (session_id, role, content)
+                [(session_id, role, content) for role, content in messages],
             )
             conn.commit()
-        finally:
-            if conn:
-                conn.close()
 
+    def save_chat_history(self, session_id, role, content):
+        self._save_messages(session_id, [(role, content)])
 
-
-    # ✅ 새로운 대화 추가 (사용자 → 챗봇)
     def add_conversation(self, session_id, user_query, response):
-        """
-        새로운 대화를 MariaDB에 저장
-        """
-        self.save_chat_history(session_id, "human", user_query)
-        self.save_chat_history(session_id, "ai", response)
+        """질문과 답변을 한 트랜잭션으로 저장합니다."""
+        self._save_messages(session_id, [("human", user_query), ("ai", response)])
 
 
 
@@ -168,7 +142,7 @@ class ChatBot:
 
     def summarize_history(self, session_id):
         """
-        특정 세션의 대화 기록을 MariaDB에서 불러와 요약하는 함수
+        특정 세션의 대화 기록을 MySQL에서 불러와 요약하는 함수
         """
 
         history = self.load_chat_history(session_id)

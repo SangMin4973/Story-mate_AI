@@ -10,12 +10,10 @@ STORYMATE_DIR = EVAL_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 sys.path.insert(0, str(STORYMATE_DIR))
 
-from langchain_chroma import Chroma  # noqa: E402
 from langchain_core.documents import Document  # noqa: E402
-from langchain_openai import OpenAIEmbeddings  # noqa: E402
 
 from evaluate_retriever import DOC_DB_NAMES, load_evalset  # noqa: E402
-from utils import find_embedding_base_path  # noqa: E402
+from utils import EMBEDDING_DIR, METADATA_EMBEDDING_DIR, find_embedding_base_path, initialize_chroma_db  # noqa: E402
 
 DATA_DIR = EVAL_DIR / "data"
 DEFAULT_INPUT = DATA_DIR / "김첨지_검색기_평가셋_v1.xlsx"
@@ -88,7 +86,6 @@ def backup_current_embedding(current_path: Path) -> Path | None:
 
 def rebuild_databases(corpus: dict[str, dict], output_base_path: Path, apply: bool):
     grouped = group_corpus_by_doc(corpus)
-    embeddings = OpenAIEmbeddings(model="text-embedding-ada-002") if apply else None
     plan = []
 
     for doc_id, db_name in DOC_DB_NAMES.items():
@@ -109,12 +106,7 @@ def rebuild_databases(corpus: dict[str, dict], output_base_path: Path, apply: bo
         if not documents:
             continue
 
-        Chroma.from_documents(
-            documents=documents,
-            embedding=embeddings,
-            ids=ids,
-            persist_directory=str(db_path),
-        )
+        initialize_chroma_db(db_path, create=True).add_documents(documents, ids=ids)
 
     return plan
 
@@ -129,6 +121,12 @@ def run(args):
         output_base_path = current_embedding_path
     else:
         output_base_path = current_embedding_path.with_name(args.output_dir_name)
+        protected_paths = {
+            current_embedding_path.with_name(name).resolve()
+            for name in ("embedding", "embedding_metadata", EMBEDDING_DIR)
+        }
+        if output_base_path.resolve() in protected_paths:
+            raise ValueError("새 BGE-M3 평가용 디렉터리 이름을 지정하세요.")
 
     ensure_safe_child_path(STORYMATE_DIR, output_base_path)
 
@@ -165,8 +163,8 @@ def parse_args():
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--book-title", default="운수좋은날")
     parser.add_argument("--character-name", default="김첨지")
-    parser.add_argument("--output-dir-name", default="embedding_metadata")
-    parser.add_argument("--replace-current", action="store_true", help="기존 data/embedding을 백업하고 새 DB로 교체합니다.")
+    parser.add_argument("--output-dir-name", default=METADATA_EMBEDDING_DIR)
+    parser.add_argument("--replace-current", action="store_true", help=f"기존 {EMBEDDING_DIR} 인덱스를 백업하고 새 DB로 교체합니다.")
     parser.add_argument("--apply", action="store_true", help="실제 Chroma DB를 생성합니다. 없으면 dry-run만 수행합니다.")
     return parser.parse_args()
 

@@ -16,7 +16,7 @@ from chatbot_sql import ChatBot  # noqa: E402
 DATA_DIR = EVAL_DIR / "data"
 RESULTS_DIR = EVAL_DIR / "results"
 DEFAULT_INPUT = DATA_DIR / "김첨지_캐릭터챗봇_평가데이터_v1.jsonl"
-DEFAULT_OUTPUT = RESULTS_DIR / "eval_results.jsonl"
+DEFAULT_OUTPUT = RESULTS_DIR / "eval_results_bge_m3.jsonl"
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -168,7 +168,7 @@ def parse_args():
     parser.add_argument("--retrieval-mode", choices=["default", "final_rerank"], default="default")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--start", type=int, default=0)
-    parser.add_argument("--save-history", action="store_true", help="평가 대화를 MariaDB에 저장합니다.")
+    parser.add_argument("--save-history", action="store_true", help="평가 대화를 MySQL에 저장합니다.")
     return parser.parse_args()
 
 

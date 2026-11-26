@@ -6,8 +6,9 @@ openai
 langchain
 langchain-core
 langchain-openai
+langchain-ollama
 langchain-chroma
 chromadb
 tiktoken
-pymysql
+pymysql[rsa]
 sentence-transformers

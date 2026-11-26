@@ -11,9 +11,7 @@ STORYMATE_DIR = EVAL_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 sys.path.insert(0, str(STORYMATE_DIR))
 
-from langchain_chroma import Chroma  # noqa: E402
 from langchain_core.documents import Document  # noqa: E402
-from langchain_openai import OpenAIEmbeddings  # noqa: E402
 
 from evaluate_retriever import (  # noqa: E402
     DOC_DB_NAMES,
@@ -25,10 +23,10 @@ from evaluate_retriever import (  # noqa: E402
     write_json,
     write_jsonl,
 )
-from utils import find_embedding_base_path, initialize_chroma_db  # noqa: E402
+from utils import CHUNK_EXPERIMENT_DIR, EMBEDDING_MODEL, find_embedding_base_path, initialize_chroma_db  # noqa: E402
 
 DATA_DIR = EVAL_DIR / "data"
-RESULT_DIR = EVAL_DIR / "result" / "chunk_experiments"
+RESULT_DIR = EVAL_DIR / "result" / CHUNK_EXPERIMENT_DIR
 DEFAULT_INPUT = DATA_DIR / "김첨지_검색기_평가셋_v1.xlsx"
 DEFAULT_QA_STYLE_INPUT = DATA_DIR / "chunk_qa_style_chunks.json"
 
@@ -323,7 +321,6 @@ def make_documents(rows: list[dict]) -> tuple[list[Document], list[str]]:
 
 def rebuild_chroma(transformed: dict[str, list[dict]], output_base_path: Path, apply: bool):
     plan = []
-    embeddings = OpenAIEmbeddings(model="text-embedding-ada-002") if apply else None
 
     if apply and output_base_path.exists():
         ensure_safe_child_path(STORYMATE_DIR, output_base_path)
@@ -344,12 +341,7 @@ def rebuild_chroma(transformed: dict[str, list[dict]], output_base_path: Path, a
 
         if apply:
             documents, ids = make_documents(rows)
-            Chroma.from_documents(
-                documents=documents,
-                embedding=embeddings,
-                ids=ids,
-                persist_directory=str(db_path),
-            )
+            initialize_chroma_db(db_path, create=True).add_documents(documents, ids=ids)
 
     return plan
 
@@ -468,6 +460,7 @@ def score_query(query: dict, qrels: dict[str, int], retrieved: list[dict], k_val
 
 def write_manifest(path: Path, args, plan: list[dict]):
     manifest = {
+        "embedding_model": EMBEDDING_MODEL,
         "experiment": args.experiment,
         "input": str(args.input),
         "include_doc4": args.include_doc4,
@@ -496,7 +489,7 @@ def run(args):
     current_embedding_path = Path(
         find_embedding_base_path(str(STORYMATE_DIR), args.book_title, args.character_name)
     )
-    output_base_path = current_embedding_path.parent / "chunk_experiments" / args.experiment
+    output_base_path = current_embedding_path.parent / CHUNK_EXPERIMENT_DIR / args.experiment
     experiment_result_dir = RESULT_DIR / (args.result_name or args.experiment)
 
     transformed = transform_corpus(corpus, args)

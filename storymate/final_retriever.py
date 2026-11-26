@@ -4,9 +4,8 @@ from collections import Counter
 from pathlib import Path
 
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
 
-from utils import normalize_name
+from utils import CHUNK_EXPERIMENT_DIR, initialize_chroma_db, normalize_name
 
 DOC_DB_NAMES = {
     "doc1": "전문_chroma_db",
@@ -110,9 +109,9 @@ class CrossEncoderReranker:
 def find_chunk_experiment_path(base_dir: str, book_title: str, character_name: str, experiment_name: str) -> Path:
     normalized_character_name = normalize_name(character_name)
     candidates = [
-        Path(base_dir) / book_title / character_name / "data" / "chunk_experiments" / experiment_name,
-        Path(base_dir) / book_title / normalized_character_name / "data" / "chunk_experiments" / experiment_name,
-        Path(base_dir) / book_title / "data" / "chunk_experiments" / experiment_name,
+        Path(base_dir) / book_title / character_name / "data" / CHUNK_EXPERIMENT_DIR / experiment_name,
+        Path(base_dir) / book_title / normalized_character_name / "data" / CHUNK_EXPERIMENT_DIR / experiment_name,
+        Path(base_dir) / book_title / "data" / CHUNK_EXPERIMENT_DIR / experiment_name,
     ]
 
     for path in candidates:
@@ -177,7 +176,6 @@ class FinalRerankRetriever:
         self.final_k = final_k
         self.per_doc_k = per_doc_k
         self.base_path = find_chunk_experiment_path(base_dir, book_title, character_name, experiment_name)
-        self.embeddings = OpenAIEmbeddings(model="text-embedding-ada-002")
         self.databases = self._load_databases()
         self.documents = self._load_documents()
         self.bm25_index = BM25Index(self.documents)
@@ -188,10 +186,7 @@ class FinalRerankRetriever:
         for doc_id, db_name in DOC_DB_NAMES.items():
             db_path = self.base_path / db_name
             if db_path.is_dir():
-                databases[doc_id] = Chroma(
-                    persist_directory=str(db_path),
-                    embedding_function=self.embeddings,
-                )
+                databases[doc_id] = initialize_chroma_db(db_path)
 
         if not databases:
             raise FileNotFoundError(f"사용 가능한 Chroma DB를 찾을 수 없습니다: {self.base_path}")

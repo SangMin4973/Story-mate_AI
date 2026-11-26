@@ -1,6 +1,5 @@
 import os
 import json
-from dotenv import load_dotenv
 
 # langchain_core나 utils 등은 기존 프로젝트 구조를 따른다고 가정
 from langchain_core.output_parsers import StrOutputParser
@@ -8,19 +7,16 @@ from langchain_core.prompts import ChatPromptTemplate
 
 # 모듈에서 필요한 함수들을 임포트
 from utils import (
-    initialize_chroma_db, fetch_data, initialize_retriever, initialize_llm
+    initialize_chroma_db, fetch_data, initialize_retriever, initialize_llm,
+    find_embedding_base_path,
 )
 from template import get_character_template
-
-load_dotenv()
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-
 
 class ChatBot:
     # ✅ ChatBot 클래스 초기화
     def __init__(self, character_name, book_title):
         # 1) DB(Chroma) 경로 설정
-        base_path = f"{book_title}/data/embedding"
+        base_path = find_embedding_base_path(os.path.dirname(__file__), book_title, character_name)
         self.character_name = character_name
         self.book_title = book_title
 
@@ -37,7 +33,7 @@ class ChatBot:
 
         # 3) 템플릿 & LLM
         self.prompt_template = get_character_template(book_title, character_name)
-        self.llm = initialize_llm(model_name="gpt-4o")
+        self.llm = initialize_llm()
 
         # 4) 체인 결합 (PromptTemplate → LLM → StrOutputParser)
         self.chain = self.prompt_template | self.llm | StrOutputParser()

@@ -113,8 +113,8 @@ def evaluate_quiz_answer(book_title: str, character_name: str, quiz_type: str, u
         # 2️⃣ LLM 프롬프트 생성
         prompt_template = ChatPromptTemplate.from_messages([
             SystemMessagePromptTemplate.from_template(
-                f"""
-            user가 \"{quiz_data['question']}\" 에 대한 답변을 \"{user_answer}\" 라고 했습니다. 맞는지 틀린지 판단하고 보충 설명을 해주세요.
+                """
+            user가 "{question}"에 대한 답변을 "{query}"라고 했습니다. 맞는지 틀린지 판단하고 보충 설명을 해주세요.
 
             [평가 지침]
             1. **당신은 {character_name}**입니다. {character_name}의 입장에서 성격과 특성을 고려해 답변하세요.
@@ -129,10 +129,10 @@ def evaluate_quiz_answer(book_title: str, character_name: str, quiz_type: str, u
             {character_prompt}
 
             [관련 문서]
-            - Doc1 (소설 내용) : {{context_doc1}}
-            - Doc2 (인물 평가) : {{context_doc2}}
-            - Doc3 (인물 특성) : {{context_doc3}}
-            - Doc4 (예상 질문) : {{context_doc4}}
+            - Doc1 (소설 내용) : {context_doc1}
+            - Doc2 (인물 평가) : {context_doc2}
+            - Doc3 (인물 특성) : {context_doc3}
+            - Doc4 (예상 질문) : {context_doc4}
 
             [출력 형식]
             아래 **JSON 형식으로만 최종 답변을 작성하시오**. **불필요한 문장/토큰(예시: `,json)은 절대 추가하지 마세요.**
@@ -145,10 +145,14 @@ def evaluate_quiz_answer(book_title: str, character_name: str, quiz_type: str, u
             """
             ),
             HumanMessagePromptTemplate.from_template("{query}")
-        ])
+        ]).partial(
+            question=quiz_data["question"],
+            character_name=character_name,
+            character_prompt=character_prompt,
+        )
 
         # 3️⃣ LLM 호출
-        llm = initialize_llm(model_name="gpt-4o")
+        llm = initialize_llm(json_mode=True)
         chain = prompt_template | llm | StrOutputParser()
         try:
             base_path = find_embedding_base_path(BASE_DIR, resolved_book_title, resolved_prompt_character_name)
@@ -190,6 +194,16 @@ def evaluate_quiz_answer(book_title: str, character_name: str, quiz_type: str, u
             return {
                 "quiz_type": quiz_type,
                 "error": "서술형 평가 응답이 JSON 형식이 아닙니다."
+            }
+
+        if (
+            not isinstance(response, dict)
+            or response.get("correct") not in ("O", "C", "X")
+            or not isinstance(response.get("response"), str)
+        ):
+            return {
+                "quiz_type": quiz_type,
+                "error": "서술형 평가 응답에 판정 또는 설명이 누락되었거나 형식이 올바르지 않습니다."
             }
 
         logger.debug("서술형 평가 프롬프트: %s", prompt_template.format(**input_data))

@@ -25,10 +25,10 @@ from run_chunk_experiment import (  # noqa: E402
     score_query,
     transform_corpus,
 )
-from utils import find_embedding_base_path  # noqa: E402
+from utils import CHUNK_EXPERIMENT_DIR, EMBEDDING_MODEL, find_embedding_base_path  # noqa: E402
 
 DATA_DIR = EVAL_DIR / "data"
-RESULT_DIR = EVAL_DIR / "result" / "bm25_experiments"
+RESULT_DIR = EVAL_DIR / "result" / "bm25_experiments_bge_m3"
 DEFAULT_INPUT = DATA_DIR / "김첨지_검색기_평가셋_v1.xlsx"
 
 TOKEN_PATTERN = re.compile(r"[가-힣A-Za-z0-9]+")
@@ -248,7 +248,7 @@ def run(args):
         current_embedding_path = Path(
             find_embedding_base_path(str(STORYMATE_DIR), args.book_title, args.character_name)
         )
-        chroma_path = current_embedding_path.parent / "chunk_experiments" / args.chunk_experiment
+        chroma_path = current_embedding_path.parent / CHUNK_EXPERIMENT_DIR / args.chunk_experiment
         databases = build_databases(chroma_path, args.include_doc4)
     reranker = CrossEncoderReranker(args.reranker_model) if args.mode == "rerank" else None
 
@@ -282,6 +282,7 @@ def run(args):
     write_jsonl(detail_path, rows)
     write_json(summary_path, summarize(rows, args.k_values))
     write_json(manifest_path, {
+        "embedding_model": EMBEDDING_MODEL if databases is not None else None,
         "mode": args.mode,
         "chunk_experiment": args.chunk_experiment,
         "include_doc4": args.include_doc4,
