@@ -43,6 +43,8 @@ Get-Content -LiteralPath .\schema.sql -Raw | mysql -h 127.0.0.1 -P 3306 -u root 
 
 `DB_NAME`에 다른 이름을 지정했다면 해당 데이터베이스에 [schema.sql](schema.sql)을 적용합니다.
 
+같은 세션의 이전 대화를 물으면 관련 원문을 찾아 답변을 다시 확인합니다. 기본 `STORYMATE_DIALOGUE_MEMORY=source_checked`는 근거가 있는 초안을 재검토에서 보류한 경우에만 대화 검색을 넓혀 원문 구절을 확인합니다. `verified`는 기존 재검토 경로, `chain_of_note`는 한 번의 호출, `summary`는 전체 요약을 사용합니다. [대화 기억 실험과 LongMemEval-S 재실행](docs/김첨지_대화기억_실험.md)
+
 ## 생성 모델 선택
 
 [Ollama](https://ollama.com/download)를 실행한 상태에서 기본 모델을 내려받습니다.
@@ -83,6 +85,33 @@ question_vector = embeddings.embed_query("김첨지는 무엇을 사 왔어?")
 ```
 
 평가 스크립트의 BGE-M3 결과는 새 파일과 디렉터리에 저장됩니다. 이전 OpenAI 임베딩 실험을 재현하려면 변경 전 코드와 인덱스를 사용합니다.
+
+## 로컬 Snowflake와 Qwen3 캐시 사용
+
+기존 Hugging Face 캐시를 사용하려면 `storymate/.env`에 모델 스냅샷 디렉터리를 지정합니다. 스냅샷에는 모델 가중치와 토크나이저 파일이 있어야 합니다. 예시 경로를 실제 절대 경로로 바꿉니다.
+
+```dotenv
+STORYMATE_EMBEDDING_PROVIDER=snowflake
+STORYMATE_SNOWFLAKE_MODEL_PATH=C:/models/models--Snowflake--snowflake-arctic-embed-l-v2.0/snapshots/<revision>
+STORYMATE_LLM_PROVIDER=transformers
+STORYMATE_QWEN_MODEL_PATH=C:/models/models--Qwen--Qwen3-4B/snapshots/<revision>
+STORYMATE_EMBEDDING_DEVICE=cpu
+STORYMATE_LLM_DEVICE=cuda
+STORYMATE_QWEN_QUANTIZATION=nf4
+```
+
+GPU의 NF4 양자화를 사용하려면 CUDA를 지원하는 PyTorch와 `accelerate`, `bitsandbytes`를 설치합니다. CPU에서는 `STORYMATE_LLM_DEVICE=cpu`와 `STORYMATE_QWEN_QUANTIZATION=none`으로 실행할 수 있으며 메모리와 생성 시간이 늘어납니다. 검색만 실행할 때는 생성 모델을 로드하지 않습니다.
+
+기존 인덱스 재생성 명령을 실행하면 작품 청크가 `data/embedding_snowflake`에 저장됩니다. 질문에는 Snowflake의 검색 프롬프트를 적용합니다. 검색의 코사인 유사도 기준은 기본 0.25이며 `STORYMATE_EMBEDDING_SCORE_THRESHOLD`로 지정할 수 있습니다. 기존 실험 인덱스와 서비스 인덱스 경로는 임베딩 모델마다 다릅니다.
+
+```powershell
+.\.venv\Scripts\python.exe storymate/rebuild_chroma_bge_m3.py
+.\.venv\Scripts\python.exe "storymate/평가자료/scripts/run_chunk_experiment.py" --experiment chunk_larger --build
+.\.venv\Scripts\python.exe "storymate/평가자료/scripts/evaluate_paired_retrieval.py"
+.\.venv\Scripts\python.exe "storymate/평가자료/scripts/evaluate_chatbot.py" --batch-size 6 --resume
+```
+
+재정렬 모델을 이미 내려받은 경우 `STORYMATE_RERANKER_MODEL_PATH`에 로컬 스냅샷을 지정합니다. 답변 평가 실행기는 실제 프롬프트에 넣은 청크와 대화 이력을 답변과 함께 저장합니다.
 
 ## 서버 실행
 

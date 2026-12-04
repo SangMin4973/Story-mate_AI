@@ -1,0 +1,16 @@
+{"id": "R01", "variant": "focused_adjacent", "round_ids": [1, 2, 8], "cited_round_ids": [], "answer": "갈대를 그려 달라고 했어.", "output": "근거: user, \"아까 부채 무늬를 바꿨어. 학 대신 갈대를 그려 달라고 해 줘.\"  \n답변: 갈대를 그려 달라고 했어."}
+{"id": "R02", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 9], "cited_round_ids": [], "answer": "학이었어.", "output": "근거: user, \"내 부채에 학을 그려 달라고 할래.\"  \n답변: 학이었어."}
+{"id": "R03", "variant": "focused_adjacent", "round_ids": [1, 2, 3], "cited_round_ids": [], "answer": "다섯 모지.", "output": "근거: user, \"두부는 다섯 모 주문해 줘.\"  \n답변: 다섯 모지."}
+{"id": "R04", "variant": "focused_adjacent", "round_ids": [1, 2, 3], "cited_round_ids": [], "answer": "다섯 모.", "output": "근거: user, \"두부는 다섯 모 주문해 줘.\"  \n답변: 다섯 모."}
+{"id": "R05", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 4], "cited_round_ids": [], "answer": "바늘 두 개야.", "output": "근거: assistant, \"내가 바늘 두 개를 저녁 전에 자네에게 빌려 주겠네.\"  \n답변: 바늘 두 개야."}
+{"id": "R06", "variant": "focused_adjacent", "round_ids": [1, 2, 4], "cited_round_ids": [], "answer": "내일 이른 아침 방앗간 뒤에서 받을 수 있어.", "output": "근거: assistant, \"자네에게 내일 이른 아침 방앗간 뒤에서 줄게.\"  \n답변: 내일 이른 아침 방앗간 뒤에서 받을 수 있어."}
+{"id": "R07", "variant": "focused_adjacent", "round_ids": [1, 2, 7], "cited_round_ids": [], "answer": "모서리에 달이 수놓은 것이구만.", "output": "근거: user, \"내 손수건은 모서리에 달이 수놓였어.\"  \n답변: 모서리에 달이 수놓은 것이구만."}
+{"id": "R08", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 7], "cited_round_ids": [], "answer": "자네가 좋아하는 달콤한 과일은 어떤 것이든 골라 줄래.", "output": "근거: user, \"나는 신 배는 입에 안 맞고 달콤한 감이 좋아.\"  \n답변: 자네가 좋아하는 달콤한 과일은 어떤 것이든 골라 줄래."}
+{"id": "R09", "variant": "focused_adjacent", "round_ids": [1, 2, 7], "cited_round_ids": [], "answer": "배에서 타고 내리는 널빤지가 흔들려서 무릎을 다쳤던 일부터 확인해.", "output": "근거: user, \"전에 배에서 타고 내리는 널빤지가 흔들려서 무릎을 다쳤어.\"  \n답변: 배에서 타고 내리는 널빤지가 흔들려서 무릎을 다쳤던 일부터 확인해."}
+{"id": "R10", "variant": "focused_adjacent", "round_ids": [1, 11, 12, 13], "cited_round_ids": [], "answer": "자네가 같이 그 길을 가신다면, 저녁에 걷기 불편한 곳이니 빨래는 일찍 널까 해.", "output": "근거: user, \"그 장독대 옆길로는 저녁에 걷기 불편해.\"  \n답변: 자네가 같이 그 길을 가신다면, 저녁에 걷기 불편한 곳이니 빨래는 일찍 널까 해."}
+{"id": "R11", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 4], "cited_round_ids": [], "answer": "민수야.", "output": "근거: user, \"동생하고 며칠 뒤에 다리를 건너기로 했어.\"  \n답변: 민수야."}
+{"id": "R12", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 12], "cited_round_ids": [], "answer": "기록없음", "output": "근거: assistant, \"장날에 보세. 장소는 나중에 정해도 되겠네.\"  \n답변: 기록없음"}
+{"id": "R13", "variant": "focused_adjacent", "round_ids": [1, 8, 9], "cited_round_ids": [], "answer": "콩나물국.", "output": "근거: user, \"난 매운 콩나물국을 좋아해.\"  \n답변: 콩나물국."}
+{"id": "R14", "variant": "focused_adjacent", "round_ids": [1, 4, 5, 6], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}
+{"id": "R15", "variant": "focused_adjacent", "round_ids": [1, 3, 9, 10, 11], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}
+{"id": "R16", "variant": "focused_adjacent", "round_ids": [1, 2, 4, 11], "cited_round_ids": [], "answer": "메밀국수", "output": "근거: user, \"난 오늘은 메밀국수가 먹고 싶어.\"  \n답변: 메밀국수"}

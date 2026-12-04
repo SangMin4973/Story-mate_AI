@@ -1,0 +1,276 @@
+{
+  "search_counts": {
+    "baseline": {
+      "recall_all_at_5": {
+        "passed": 38,
+        "n": 60
+      },
+      "recall_all_at_10": {
+        "passed": 49,
+        "n": 60
+      },
+      "all_supplied": {
+        "passed": 32,
+        "n": 60
+      },
+      "assistant_recall_all_at_5": {
+        "passed": 9,
+        "n": 12
+      }
+    },
+    "follow_exchange": {
+      "recall_all_at_5": {
+        "passed": 36,
+        "n": 60
+      },
+      "recall_all_at_10": {
+        "passed": 49,
+        "n": 60
+      },
+      "all_supplied": {
+        "passed": 32,
+        "n": 60
+      },
+      "assistant_recall_all_at_5": {
+        "passed": 12,
+        "n": 12
+      }
+    },
+    "follow_user": {
+      "recall_all_at_5": {
+        "passed": 38,
+        "n": 60
+      },
+      "recall_all_at_10": {
+        "passed": 49,
+        "n": 60
+      },
+      "all_supplied": {
+        "passed": 32,
+        "n": 60
+      },
+      "assistant_recall_all_at_5": {
+        "passed": 9,
+        "n": 12
+      }
+    }
+  },
+  "qa": {
+    "grading": "manual, using the public answer key and its off-by-one rule for temporal durations",
+    "n": 28,
+    "original": 14,
+    "reviewed": 15,
+    "reviewed_exact_temporal": 14,
+    "by_category": {
+      "abstention": {
+        "n": 4,
+        "original": 3,
+        "reviewed": 3
+      },
+      "knowledge-update": {
+        "n": 4,
+        "original": 2,
+        "reviewed": 1
+      },
+      "multi-session": {
+        "n": 4,
+        "original": 0,
+        "reviewed": 1
+      },
+      "single-session-assistant": {
+        "n": 4,
+        "original": 3,
+        "reviewed": 3
+      },
+      "single-session-preference": {
+        "n": 4,
+        "original": 3,
+        "reviewed": 3
+      },
+      "single-session-user": {
+        "n": 4,
+        "original": 3,
+        "reviewed": 3
+      },
+      "temporal-reasoning": {
+        "n": 4,
+        "original": 0,
+        "reviewed": 1
+      }
+    },
+    "by_question": [
+      {
+        "id": "80ec1f4f_abs",
+        "category": "abstention",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "bc8a6e93_abs",
+        "category": "abstention",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "60bf93ed_abs",
+        "category": "abstention",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "031748ae_abs",
+        "category": "abstention",
+        "original": false,
+        "reviewed": false,
+        "note": "정답에 있는 직책과 다른 직책을 전제로 답했다."
+      },
+      {
+        "id": "07741c45",
+        "category": "knowledge-update",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "b6019101",
+        "category": "knowledge-update",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "6071bd76",
+        "category": "knowledge-update",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "a2f3aa27",
+        "category": "knowledge-update",
+        "original": true,
+        "reviewed": false,
+        "note": "재검토에서 기존 정답인 1300을 보류했다."
+      },
+      {
+        "id": "720133ac",
+        "category": "multi-session",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "gpt4_7fce9456",
+        "category": "multi-session",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "09ba9854",
+        "category": "multi-session",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "00ca467f",
+        "category": "multi-session",
+        "original": false,
+        "reviewed": true,
+        "note": "두 개의 진료를 합산했다."
+      },
+      {
+        "id": "c4f10528",
+        "category": "single-session-assistant",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "1d4da289",
+        "category": "single-session-assistant",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "70b3e69b",
+        "category": "single-session-assistant",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "ceb54acb",
+        "category": "single-session-assistant",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "54026fce",
+        "category": "single-session-preference",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "06878be2",
+        "category": "single-session-preference",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "195a1a1b",
+        "category": "single-session-preference",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "6b7dfb22",
+        "category": "single-session-preference",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "58bf7951",
+        "category": "single-session-user",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "c8c3f81d",
+        "category": "single-session-user",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "ad7109d1",
+        "category": "single-session-user",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "36580ce8",
+        "category": "single-session-user",
+        "original": true,
+        "reviewed": true
+      },
+      {
+        "id": "gpt4_d31cdae3",
+        "category": "temporal-reasoning",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "gpt4_4edbafa2",
+        "category": "temporal-reasoning",
+        "original": false,
+        "reviewed": false
+      },
+      {
+        "id": "bcbe585f",
+        "category": "temporal-reasoning",
+        "original": false,
+        "reviewed": true,
+        "note": "공식 시간 추론 채점 지침이 허용하는 오차 한 주에 해당한다. 정답은 4주라 정확 일치에서는 실패."
+      },
+      {
+        "id": "gpt4_6ed717ea",
+        "category": "temporal-reasoning",
+        "original": false,
+        "reviewed": false
+      }
+    ]
+  }
+}

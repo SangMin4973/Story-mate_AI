@@ -1,0 +1,167 @@
+{
+  "controlled_answerable_total": 20,
+  "controlled_pass_ids": {
+    "direct_oracle": [
+      "M02",
+      "M07",
+      "M10",
+      "M13",
+      "M14",
+      "M15",
+      "M20"
+    ],
+    "con_oracle": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M20"
+    ],
+    "direct_search": [
+      "M02",
+      "M07",
+      "M10",
+      "M13",
+      "M14"
+    ],
+    "con_search": [
+      "M02",
+      "M03",
+      "M07",
+      "M08",
+      "M09",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16"
+    ]
+  },
+  "chat_path_summary": {
+    "summary_path": {
+      "answerable": [
+        0,
+        10
+      ],
+      "absent": [
+        0,
+        2
+      ],
+      "general": [
+        3,
+        3
+      ],
+      "mixed": [
+        0,
+        1
+      ],
+      "median_seconds_memory_R02_to_R10": 17.991
+    },
+    "memory_path": {
+      "answerable": [
+        5,
+        10
+      ],
+      "absent": [
+        1,
+        2
+      ],
+      "general": [
+        3,
+        3
+      ],
+      "mixed": [
+        1,
+        1
+      ],
+      "median_seconds_memory_R02_to_R10": 6.396
+    }
+  },
+  "chat_path_cases": {
+    "R01": {
+      "summary_path": false,
+      "memory_path": true
+    },
+    "R02": {
+      "summary_path": false,
+      "memory_path": true
+    },
+    "R03": {
+      "summary_path": false,
+      "memory_path": false,
+      "note": "새 경로는 세 모를 기억했지만 주문을 자신의 것으로 말했다."
+    },
+    "R04": {
+      "summary_path": false,
+      "memory_path": true
+    },
+    "R05": {
+      "summary_path": false,
+      "memory_path": false,
+      "note": "새 경로는 바늘 두 개를 기억했지만 빌려주는 사람을 뒤집었다."
+    },
+    "R06": {
+      "summary_path": false,
+      "memory_path": true,
+      "note": "기존 경로는 이른 아침이라는 시간 단서를 빠뜨렸다."
+    },
+    "R07": {
+      "summary_path": false,
+      "memory_path": false,
+      "note": "기존 경로는 손수건 모서리를 빠뜨렸고 새 경로는 손수건을 자신의 것으로 말했다."
+    },
+    "R08": {
+      "summary_path": false,
+      "memory_path": false
+    },
+    "R09": {
+      "summary_path": false,
+      "memory_path": true
+    },
+    "R10": {
+      "summary_path": false,
+      "memory_path": false,
+      "note": "새 경로에 문턱 이야기가 검색되지 않았고 모델은 엉뚱한 빨래 이야기를 사용했다."
+    },
+    "R11": {
+      "summary_path": false,
+      "memory_path": true,
+      "note": "기존 경로는 사용자의 동생을 자신의 동생으로 바꾸고 기록에 없는 가족 이야기를 덧붙였다."
+    },
+    "R12": {
+      "summary_path": false,
+      "memory_path": false,
+      "note": "새 경로는 기록에 없는 개울가를 기존 약속의 후보였던 것처럼 배제했다."
+    },
+    "R13": {
+      "summary_path": true,
+      "memory_path": true
+    },
+    "R14": {
+      "summary_path": true,
+      "memory_path": true
+    },
+    "R15": {
+      "summary_path": true,
+      "memory_path": true
+    },
+    "R16": {
+      "summary_path": false,
+      "memory_path": true,
+      "note": "새 경로는 김 첨지의 약속인 메밀국수와 원작의 설렁탕을 출처별로 답했다."
+    }
+  }
+}

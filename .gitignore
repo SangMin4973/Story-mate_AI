@@ -13,6 +13,7 @@ venv/
 env/
 
 # Local runtime data
+.benchmark-cache/
 chat_history.json
 *.sqlite3
 storymate/**/data/embedding/
@@ -21,6 +22,9 @@ storymate/**/data/chunk_experiments/
 storymate/**/data/embedding_bge_m3/
 storymate/**/data/embedding_metadata_bge_m3/
 storymate/**/data/chunk_experiments_bge_m3/
+storymate/**/data/embedding_snowflake/
+storymate/**/data/embedding_metadata_snowflake/
+storymate/**/data/chunk_experiments_snowflake/
 
 # OS/editor
 .DS_Store

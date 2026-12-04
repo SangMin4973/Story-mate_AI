@@ -1,4 +1,5 @@
 import math
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -86,11 +87,16 @@ class CrossEncoderReranker:
             ) from exc
 
         self.model_name = model_name
-        self.model = CrossEncoder(model_name)
+        self.model = CrossEncoder(
+            os.getenv("STORYMATE_RERANKER_MODEL_PATH") or model_name,
+            device=os.getenv("STORYMATE_RERANKER_DEVICE"),
+        )
 
     def rerank(self, query: str, candidates: list[dict], k: int) -> list[dict]:
+        if not candidates:
+            return []
         pairs = [(query, candidate["text"]) for candidate in candidates]
-        scores = self.model.predict(pairs)
+        scores = self.model.predict(pairs, show_progress_bar=False)
         reranked = []
 
         for candidate, score in zip(candidates, scores):
@@ -171,6 +177,7 @@ class FinalRerankRetriever:
         final_k: int = 5,
         per_doc_k: int = 5,
         reranker_model: str = "BAAI/bge-reranker-v2-m3",
+        rerank: bool = True,
     ):
         self.hybrid_pool_size = hybrid_pool_size
         self.final_k = final_k
@@ -179,7 +186,7 @@ class FinalRerankRetriever:
         self.databases = self._load_databases()
         self.documents = self._load_documents()
         self.bm25_index = BM25Index(self.documents)
-        self.reranker = CrossEncoderReranker(reranker_model)
+        self.reranker = CrossEncoderReranker(reranker_model) if rerank else None
 
     def _load_databases(self) -> dict[str, Chroma]:
         databases = {}
@@ -237,11 +244,16 @@ class FinalRerankRetriever:
         candidates.sort(key=lambda item: item["score"], reverse=True)
         return dedupe_candidates(candidates, k)
 
-    def retrieve(self, query: str) -> list[dict]:
+    def hybrid_candidates(self, query: str) -> list[dict]:
         vector_rows = self.vector_search(query, self.hybrid_pool_size)
         bm25_rows = self.bm25_index.search(query, self.hybrid_pool_size)
-        hybrid_candidates = reciprocal_rank_fusion(vector_rows, bm25_rows, self.hybrid_pool_size)
-        return self.reranker.rerank(query, hybrid_candidates, self.final_k)
+        return reciprocal_rank_fusion(vector_rows, bm25_rows, self.hybrid_pool_size)
+
+    def retrieve(self, query: str) -> list[dict]:
+        candidates = self.hybrid_candidates(query)
+        if self.reranker is None:
+            return candidates[:self.final_k]
+        return self.reranker.rerank(query, candidates, self.final_k)
 
     def retrieve_contexts(self, query: str) -> dict[str, str]:
         retrieved = self.retrieve(query)

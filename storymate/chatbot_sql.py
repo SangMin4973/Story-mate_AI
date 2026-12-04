@@ -39,8 +39,12 @@ from langchain_core.prompts import ChatPromptTemplate
 
 # 모듈에서 필요한 함수들을 임포트
 from utils import (
-    initialize_chroma_db, fetch_data, initialize_retriever, initialize_llm,
-    find_embedding_base_path, resolve_key
+    initialize_chroma_db, initialize_retriever, initialize_llm,
+    find_embedding_base_path, initialize_embeddings, resolve_key
+)
+from dialogue_memory import (
+    PAST_CONVERSATION, UNKNOWN_MEMORY_REPLY, WORK_REFERENCE, dialogue_rounds,
+    grounded_messages, memory_abstention, memory_reply, mixed_source_messages, recheck_messages, retrieve_rounds,
 )
 from template import get_character_template
 
@@ -65,15 +69,20 @@ class ChatBot:
         self.book_title = resolved_book_title
         self.retrieval_mode = retrieval_mode
         self.final_retriever = None
+        memory_mode = os.getenv("STORYMATE_DIALOGUE_MEMORY", "source_checked").strip().lower()
+        self.remember_dialogue = memory_mode != "summary"
+        self.recheck_dialogue = memory_mode != "chain_of_note"
+        self.recover_dialogue = memory_mode == "source_checked"
 
         # 3) DB & 리트리버 초기화
-        if retrieval_mode == "final_rerank":
+        if retrieval_mode in {"hybrid", "final_rerank"}:
             from final_retriever import FinalRerankRetriever
 
             self.final_retriever = FinalRerankRetriever(
                 base_dir=BASE_DIR,
                 book_title=resolved_book_title,
                 character_name=resolved_character_name,
+                rerank=retrieval_mode == "final_rerank",
             )
         elif retrieval_mode == "default":
             base_path = find_embedding_base_path(BASE_DIR, resolved_book_title, resolved_character_name)
@@ -140,12 +149,13 @@ class ChatBot:
         )
 
 
-    def summarize_history(self, session_id):
+    def summarize_history(self, session_id, *, history=None):
         """
         특정 세션의 대화 기록을 MySQL에서 불러와 요약하는 함수
         """
 
-        history = self.load_chat_history(session_id)
+        if history is None:
+            history = self.load_chat_history(session_id)
 
 
         if not history:
@@ -183,43 +193,96 @@ class ChatBot:
             return "오류: 질문이 없습니다."
 
         logger.info("get_answer()에서 user_query 확인: %s (type: %s)", user_query, type(user_query))
-        
-        # 각 DB에서 context를 검색
-        if self.retrieval_mode == "final_rerank":
-            contexts = self.final_retriever.retrieve_contexts(user_query)
-            question_context = contexts["context_doc4"]
-            evaluate_context = contexts["context_doc2"]
-            novel_context = contexts["context_doc1"]
-            character_context = contexts["context_doc3"]
-        else:
-            question_context  = fetch_data(self.q_retriever, user_query)
-            evaluate_context  = fetch_data(self.e_retriever, user_query)
-            novel_context     = fetch_data(self.n_retriever, user_query)
-            character_context = fetch_data(self.c_retriever, user_query)
 
+        history = None
+        response = ""
+        memory_context = ""
+        if self.remember_dialogue and chat_history_override is None:
+            history = self.load_chat_history(session_id)
+            response, memory_context = self.answer_from_history(history, user_query)
+        if not response:
+            input_data, _ = self.prepare_answer(
+                session_id, user_query, chat_history_override, history=history, memory_context=memory_context,
+            )
+            if memory_context:
+                excerpts = [input_data[f"context_doc{index}"] for index in range(1, 5)]
+                result = self.llm.invoke(mixed_source_messages(
+                    self.character_name, user_query, memory_context, excerpts,
+                ))
+                response = StrOutputParser().invoke(result).strip()
+            if not response:
+                response = self.chain.invoke(input_data)
+        if save_history:
+            self.add_conversation(session_id, user_query, response)
+        return response
+
+    def answer_from_history(self, history, query):
+        asks_about_history = bool(PAST_CONVERSATION.search(query))
+        asks_about_work = bool(WORK_REFERENCE.search(query)) or (
+            "".join(self.book_title.split()) in "".join(query.split())
+        )
+        if asks_about_work and not asks_about_history:
+            return "", ""
+        rounds = dialogue_rounds(history)
+        if not rounds:
+            return (UNKNOWN_MEMORY_REPLY, "") if asks_about_history and not asks_about_work else ("", "")
+        embeddings = initialize_embeddings()
+        selected = retrieve_rounds(rounds, query, embeddings)
+        parser = StrOutputParser()
+        result = self.llm.invoke(grounded_messages(self.character_name, query, selected))
+        output = parser.invoke(result)
+        answer, evidence = memory_reply(output, selected)
+        if asks_about_work:
+            memory = self.format_chat_history(message for item in evidence for message in item["messages"])
+            return "", memory
+        had_grounded_draft = bool(answer)
+        if had_grounded_draft and self.recheck_dialogue:
+            reviewed = self.llm.invoke(recheck_messages(query, rounds, selected, evidence))
+            revised = parser.invoke(reviewed).strip()
+            if memory_abstention(revised):
+                answer = ""
+            elif revised:
+                answer = revised
+        if answer:
+            return answer, ""
+        if self.recover_dialogue and had_grounded_draft:
+            from memory_recovery import recover_answer
+
+            recovered = recover_answer(rounds, query, embeddings, lambda messages: parser.invoke(self.llm.invoke(messages)))
+            if recovered:
+                return recovered, ""
+        if asks_about_history:
+            return UNKNOWN_MEMORY_REPLY, ""
+        return "", ""
+
+    def prepare_answer(self, session_id: str, user_query: str, chat_history_override=None, *,
+                       history=None, memory_context=""):
+        if self.final_retriever is not None:
+            contexts = self.final_retriever.retrieve_contexts(user_query)
+            retrieved = contexts.pop("retrieved")
+        else:
+            retrievers = {
+                "doc1": self.n_retriever, "doc2": self.e_retriever,
+                "doc3": self.c_retriever, "doc4": self.q_retriever,
+            }
+            contexts = {}
+            retrieved = []
+            for doc_id, retriever in retrievers.items():
+                documents = retriever.invoke(user_query)[:2]
+                contexts[f"context_{doc_id}"] = "\n\n".join(doc.page_content for doc in documents)
+                retrieved.extend(
+                    {"doc_id": doc_id, "chunk_id": doc.metadata.get("chunk_id") or doc.id,
+                     "text": doc.page_content}
+                    for doc in documents
+                )
         # 이전 대화 내용 요약
-        if chat_history_override is None:
-            summarized_history = self.summarize_history(session_id)
+        if memory_context:
+            summarized_history = memory_context
+        elif chat_history_override is None:
+            summarized_history = self.summarize_history(session_id, history=history)
         elif chat_history_override:
             summarized_history = self.format_chat_history(chat_history_override)
         else:
             summarized_history = "이전 대화 기록이 없습니다."
 
-        # 체인에 넣을 input_data
-        input_data = {
-            "context_doc1": novel_context,
-            "context_doc2": evaluate_context,
-            "context_doc3": character_context,
-            "context_doc4": question_context,
-            "query": user_query,
-            "chat_history": summarized_history,
-        }
-
-        # 체인 실행
-        response = self.chain.invoke(input_data)
-
-        # 대화 저장
-        if save_history:
-            self.add_conversation(session_id, user_query, response)
-
-        return response
+        return {**contexts, "query": user_query, "chat_history": summarized_history}, retrieved

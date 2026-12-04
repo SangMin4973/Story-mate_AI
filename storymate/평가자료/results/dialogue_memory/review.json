@@ -1,0 +1,1426 @@
+{
+  "evaluation": "storymate_single_session_memory",
+  "development": {
+    "score": {
+      "oracle": {
+        "memory_correct": 4,
+        "memory_total": 20,
+        "complete_evidence": 20,
+        "absent_correct": 0,
+        "absent_total": 4
+      },
+      "summary": {
+        "memory_correct": 3,
+        "memory_total": 20,
+        "complete_evidence": 12,
+        "absent_correct": 1,
+        "absent_total": 4
+      },
+      "source_only": {
+        "memory_correct": 11,
+        "memory_total": 20,
+        "complete_evidence": 20,
+        "absent_correct": 0,
+        "absent_total": 4
+      },
+      "oracle_notes": {
+        "memory_correct": 5,
+        "memory_total": 20,
+        "complete_evidence": 20,
+        "absent_correct": 1,
+        "absent_total": 4
+      },
+      "oracle_memory_reader": {
+        "memory_correct": 9,
+        "memory_total": 20,
+        "complete_evidence": 20,
+        "absent_correct": 3,
+        "absent_total": 4
+      },
+      "oracle_role_reader": {
+        "memory_correct": 11,
+        "memory_total": 20,
+        "complete_evidence": 20,
+        "absent_correct": 2,
+        "absent_total": 4
+      },
+      "raw_search": {
+        "memory_correct": 7,
+        "memory_total": 20,
+        "complete_evidence": 19,
+        "absent_correct": 1,
+        "absent_total": 4
+      },
+      "fact_search": {
+        "memory_correct": 7,
+        "memory_total": 20,
+        "complete_evidence": 19,
+        "absent_correct": 1,
+        "absent_total": 4
+      }
+    },
+    "paired": [
+      {
+        "from": "summary",
+        "to": "oracle",
+        "recovered": [
+          "M11",
+          "M13",
+          "M14",
+          "M17"
+        ],
+        "regressed": [
+          "M08",
+          "M09",
+          "M10"
+        ]
+      },
+      {
+        "from": "oracle",
+        "to": "oracle_notes",
+        "recovered": [
+          "M07",
+          "M08",
+          "M10"
+        ],
+        "regressed": [
+          "M11",
+          "M17"
+        ]
+      },
+      {
+        "from": "oracle",
+        "to": "source_only",
+        "recovered": [
+          "M01",
+          "M03",
+          "M05",
+          "M08",
+          "M09",
+          "M10",
+          "M15"
+        ],
+        "regressed": []
+      },
+      {
+        "from": "oracle_memory_reader",
+        "to": "oracle_role_reader",
+        "recovered": [
+          "M03",
+          "M05",
+          "M07",
+          "M13",
+          "M15"
+        ],
+        "regressed": [
+          "M11",
+          "M17",
+          "M20"
+        ]
+      },
+      {
+        "from": "oracle_role_reader",
+        "to": "raw_search",
+        "recovered": [],
+        "regressed": [
+          "M03",
+          "M05",
+          "M10",
+          "M16"
+        ]
+      },
+      {
+        "from": "raw_search",
+        "to": "fact_search",
+        "recovered": [
+          "M03"
+        ],
+        "regressed": [
+          "M13"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "M01",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M02",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M03",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M04",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M05",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M06",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M07",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M08",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M09",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M10",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M11",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M12",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M13",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M14",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M15",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M16",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M17",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M18",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M19",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": false
+          }
+        }
+      },
+      {
+        "id": "M20",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": false
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "M21",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "summary": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_notes": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": null
+          }
+        }
+      },
+      {
+        "id": "M22",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_memory_reader": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": null
+          }
+        }
+      },
+      {
+        "id": "M23",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "raw_search": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "fact_search": {
+            "pass": true,
+            "complete_evidence": null
+          }
+        }
+      },
+      {
+        "id": "M24",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "summary": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_notes": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_memory_reader": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": null
+          },
+          "raw_search": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "fact_search": {
+            "pass": false,
+            "complete_evidence": null
+          }
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "score": {
+      "oracle": {
+        "memory_correct": 3,
+        "memory_total": 10,
+        "complete_evidence": 10,
+        "absent_correct": 0,
+        "absent_total": 2
+      },
+      "source_only": {
+        "memory_correct": 3,
+        "memory_total": 10,
+        "complete_evidence": 10,
+        "absent_correct": 0,
+        "absent_total": 2
+      },
+      "oracle_role_reader": {
+        "memory_correct": 5,
+        "memory_total": 10,
+        "complete_evidence": 10,
+        "absent_correct": 1,
+        "absent_total": 2
+      }
+    },
+    "paired": [
+      {
+        "from": "oracle",
+        "to": "source_only",
+        "recovered": [
+          "H02",
+          "H05"
+        ],
+        "regressed": [
+          "H06",
+          "H07"
+        ]
+      },
+      {
+        "from": "oracle",
+        "to": "oracle_role_reader",
+        "recovered": [
+          "H02",
+          "H08"
+        ],
+        "regressed": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "H01",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H02",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H03",
+        "category": "detail",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H04",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H05",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H06",
+        "category": "update",
+        "expected_round_ids": [
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H07",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": true,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H08",
+        "category": "promise",
+        "expected_round_ids": [
+          1
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H09",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H10",
+        "category": "event",
+        "expected_round_ids": [
+          1,
+          2
+        ],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": true
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": true
+          }
+        }
+      },
+      {
+        "id": "H11",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": true,
+            "complete_evidence": null
+          }
+        }
+      },
+      {
+        "id": "H12",
+        "category": "absent",
+        "expected_round_ids": [],
+        "results": {
+          "oracle": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "source_only": {
+            "pass": false,
+            "complete_evidence": null
+          },
+          "oracle_role_reader": {
+            "pass": false,
+            "complete_evidence": null
+          }
+        }
+      }
+    ]
+  }
+}

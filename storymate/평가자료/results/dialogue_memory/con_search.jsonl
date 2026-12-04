@@ -1,0 +1,72 @@
+{"id": "M01", "variant": "direct_search", "round_ids": [1, 2, 4], "answer": "기록없음", "output": "기록없음"}
+{"id": "M02", "variant": "direct_search", "round_ids": [1, 5, 6], "answer": "해솔이야.", "output": "해솔이야."}
+{"id": "M03", "variant": "direct_search", "round_ids": [1, 8, 9], "answer": "기록없음", "output": "기록없음"}
+{"id": "M04", "variant": "direct_search", "round_ids": [1, 3, 6], "answer": "기록없음", "output": "기록없음"}
+{"id": "M05", "variant": "direct_search", "round_ids": [1, 5, 9], "answer": "기록없음.", "output": "기록없음."}
+{"id": "M06", "variant": "direct_search", "round_ids": [1, 2, 9], "answer": "기록없음", "output": "기록없음"}
+{"id": "M07", "variant": "direct_search", "round_ids": [1, 2, 5], "answer": "은채로 부르면 돼.", "output": "답변: 은채로 부르면 돼."}
+{"id": "M08", "variant": "direct_search", "round_ids": [1, 2, 6], "answer": "기록없음", "output": "기록없음"}
+{"id": "M09", "variant": "direct_search", "round_ids": [1, 2, 6], "answer": "기록없음", "output": "기록없음"}
+{"id": "M10", "variant": "direct_search", "round_ids": [1, 2, 5], "answer": "소나무로 전해야 해.", "output": "답변: 소나무로 전해야 해."}
+{"id": "M11", "variant": "direct_search", "round_ids": [1, 2, 5], "answer": "기록없음", "output": "기록없음"}
+{"id": "M12", "variant": "direct_search", "round_ids": [1, 2, 3], "answer": "기록없음", "output": "기록없음"}
+{"id": "M13", "variant": "direct_search", "round_ids": [1, 5, 6], "answer": "내 짐칸 맨 아래에 넣어 두었으니 그곳에서 찾으면 되겠어.", "output": "답변: 내 짐칸 맨 아래에 넣어 두었으니 그곳에서 찾으면 되겠어."}
+{"id": "M14", "variant": "direct_search", "round_ids": [1, 2, 11], "answer": "내일은 정오에 다리 밑에서 책을 돌려줄 거야.", "output": "내일은 정오에 다리 밑에서 책을 돌려줄 거야."}
+{"id": "M15", "variant": "direct_search", "round_ids": [1, 10, 14], "answer": "기록없음", "output": "기록없음"}
+{"id": "M16", "variant": "direct_search", "round_ids": [1, 7, 11], "answer": "기록없음", "output": "기록없음"}
+{"id": "M17", "variant": "direct_search", "round_ids": [1, 2, 5], "answer": "다락에 올라가기 겁나면 먼저 다락의 안정성과 구조를 살펴보면 좋습니다.", "output": "다락에 올라가기 겁나면 먼저 다락의 안정성과 구조를 살펴보면 좋습니다."}
+{"id": "M18", "variant": "direct_search", "round_ids": [1, 2, 11], "answer": "교회 앞 길을 지나도 괜찮겠지만, 어제 지붕 기와가 떨어져 내 앞에 깨진 적이 있으므로 조심해야 할 수 있습니다.", "output": "답변: 교회 앞 길을 지나도 괜찮겠지만, 어제 지붕 기와가 떨어져 내 앞에 깨진 적이 있으므로 조심해야 할 수 있습니다."}
+{"id": "M19", "variant": "direct_search", "round_ids": [1, 9, 11], "answer": "기록없음", "output": "기록없음"}
+{"id": "M20", "variant": "direct_search", "round_ids": [1, 2, 5], "answer": "나랑 연못에 간다면, 배에 타기 싫으신 점을 고려해 길에서 구경하는 편이 낫겠어.", "output": "나랑 연못에 간다면, 배에 타기 싫으신 점을 고려해 길에서 구경하는 편이 낫겠어."}
+{"id": "M21", "variant": "direct_search", "round_ids": [1, 4, 5], "answer": "기록없음", "output": "기록없음"}
+{"id": "M22", "variant": "direct_search", "round_ids": [1, 5, 10], "answer": "기록없음", "output": "기록없음"}
+{"id": "M23", "variant": "direct_search", "round_ids": [1, 9, 16], "answer": "기록없음", "output": "기록없음"}
+{"id": "M24", "variant": "direct_search", "round_ids": [1, 3, 8], "answer": "기록없음", "output": "기록없음"}
+{"id": "M01", "variant": "con_search", "round_ids": [1, 2, 4], "answer": "과거 대화 내용에 따르면, 당신은 약과보다 유과를 더 좋아하셨지만, 이는 간식을 골라주는 질문과는 관련이 없습니다. 따라서 기록없음입니다.", "output": "근거: 일반  \n답변: 과거 대화 내용에 따르면, 당신은 약과보다 유과를 더 좋아하셨지만, 이는 간식을 골라주는 질문과는 관련이 없습니다. 따라서 기록없음입니다."}
+{"id": "M02", "variant": "con_search", "round_ids": [1, 5, 6], "answer": "사촌은 해솔이라고 부릅니다.", "output": "근거: 1, assistant, 해솔이 사촌이고 도윤이 이웃이라고 했구먼.  \n답변: 사촌은 해솔이라고 부릅니다."}
+{"id": "M03", "variant": "con_search", "round_ids": [1, 8, 9], "answer": "찾던 물건은 친정어머니가 주신 은비녀야.", "output": "근거: 1, user, 그때 잃어버린 물건은 친정어머니가 주신 은비녀야.  \n답변: 찾던 물건은 친정어머니가 주신 은비녀야."}
+{"id": "M04", "variant": "con_search", "round_ids": [1, 3, 6], "answer": "일반", "output": "근거: 기록없음  \n답변: 일반"}
+{"id": "M05", "variant": "con_search", "round_ids": [1, 5, 9], "answer": "대금을 배우려면 먼저 대금 소리가 마음에 드는 음악을 구해야 할까.", "output": "근거: 1, user, 내가 배우고 싶은 건 글씨 쓰기가 아니라 대금이야.  \n답변: 대금을 배우려면 먼저 대금 소리가 마음에 드는 음악을 구해야 할까."}
+{"id": "M06", "variant": "con_search", "round_ids": [1, 2, 9], "answer": "장갑의 색상과 안쪽에 있는 별을 확인하면 된다.", "output": "근거: 1, user, 내 장갑은 푸른색이고, 장갑 안쪽에 볫을 수놓았어.  \n답변: 장갑의 색상과 안쪽에 있는 별을 확인하면 된다."}
+{"id": "M07", "variant": "con_search", "round_ids": [1, 2, 5], "answer": "은채라고 부르면 돼.", "output": "근거: 2, assistant, 그렇구먼. 은채가 자네 동무라고 기억해 두지.  \n답변: 은채라고 부르면 돼."}
+{"id": "M08", "variant": "con_search", "round_ids": [1, 2, 6], "answer": "오늘 저녁 외출옷은 흰 두루마기를 준비하면 되요.", "output": "근거: 6, user, 저녁 하늘이 붉게 물들었어.  \n답변: 오늘 저녁 외출옷은 흰 두루마기를 준비하면 되요."}
+{"id": "M09", "variant": "con_search", "round_ids": [1, 2, 6], "answer": "서당 마루로 가면 됩니다.", "output": "근거: round2, user, \"편지는 서당 마루에서 건네기로 바꿨어.\"  \n답변: 서당 마루로 가면 됩니다."}
+{"id": "M10", "variant": "con_search", "round_ids": [1, 2, 5], "answer": "매화 무늬로 전하면 돼요.", "output": "근거: 1, assistant, 매화라, 단정한 무늬겠군.  \n답변: 매화 무늬로 전하면 돼요."}
+{"id": "M11", "variant": "con_search", "round_ids": [1, 2, 5], "answer": "손님이 더 오신대서 쌀은 세 되로 바꿔 부탁했으므로, 세 되를 사야 합니다.", "output": "근거: 1, user, 쌀은 두 되 사다 달라고 했어.  \n근거: 2, user, 손님이 더 오신대서 쌀은 세 되로 바꿔 부탁했어.  \n답변: 손님이 더 오신대서 쌀은 세 되로 바꿔 부탁했으므로, 세 되를 사야 합니다."}
+{"id": "M12", "variant": "con_search", "round_ids": [1, 2, 3], "answer": "오른쪽 발목이었어.", "output": "근거: 1, user, 다친 건 왼쪽 발목인 줄 알았어.  \n근거: 2, user, 곰곰이 살펴보니 다친 쪽은 오른쪽 발목이야.  \n정정: 처음 상태는 왼쪽 발목, 현재 상태는 오른쪽 발목.  \n답변: 오른쪽 발목이었어."}
+{"id": "M13", "variant": "con_search", "round_ids": [1, 5, 6], "answer": "내 짐칸 맨 아래에서 찾으면 되겠어.", "output": "근거: 1, assistant, 내 짐칸 맨 아래에 자네 짐을 넣어 두기로 하지.  \n답변: 내 짐칸 맨 아래에서 찾으면 되겠어."}
+{"id": "M14", "variant": "con_search", "round_ids": [1, 2, 11], "answer": "내일은 정오에 다리 밑에서 책을 돌려줄 거야.", "output": "근거: 1, assistant, 내일 정오에 다리 밑에서 책을 돌려주겠네.  \n답변: 내일은 정오에 다리 밑에서 책을 돌려줄 거야."}
+{"id": "M15", "variant": "con_search", "round_ids": [1, 10, 14], "answer": "장에서 약쑥 한 단을 사 오기로 했어.", "output": "근거: 1, assistant, 자네에게 약쑥 한 단을 사 오기로 하지.  \n답변: 장에서 약쑥 한 단을 사 오기로 했어."}
+{"id": "M16", "variant": "con_search", "round_ids": [1, 7, 11], "answer": "해 지기 전에 자네를 데리러 대문으로 오겠네.", "output": "근거: 1, assistant, 해 지기 전에 자네를 데리러 대문으로 오겠네.  \n답변: 해 지기 전에 자네를 데리러 대문으로 오겠네."}
+{"id": "M17", "variant": "con_search", "round_ids": [1, 2, 5], "answer": "다락에 올라가기 겁나면 먼저 사다리의 상태를 살펴보면 좋습니다.", "output": "근거: 1, user, 다락에 올라가기가 겁나.  \n근거: 2, user, 지난번에 사다리의 둘째 디딤대가 부러졌거든.  \n답변: 다락에 올라가기 겁나면 먼저 사다리의 상태를 살펴보면 좋습니다."}
+{"id": "M18", "variant": "con_search", "round_ids": [1, 2, 11], "answer": "교회 앞을 지나는 것은 괜찮겠지만, 그 길은 조심해야 할 수 있으니 주의를 기울여야 해.", "output": "근거: round1, user, 평소엔 교회 앞 길로 가지만 이제는 돌아가려고 해.  \n근거: round2, assistant, 그 길을 조심해야겠군.  \n답변: 교회 앞을 지나는 것은 괜찮겠지만, 그 길은 조심해야 할 수 있으니 주의를 기울여야 해."}
+{"id": "M19", "variant": "con_search", "round_ids": [1, 9, 11], "answer": "우시장 일을 맡기려면 빨랫줄이 오래되었기 때문에 센바람을 못 버티는 문제가 있을 수 있으므로, 준비를 잘해 주세요.", "output": "근거: 1, user, 우시장 일을 다시 맡기가 망설여져. 11, user, 오늘 바람에 빨랫줄이 끊어졌어.  \n답변: 우시장 일을 맡기려면 빨랫줄이 오래되었기 때문에 센바람을 못 버티는 문제가 있을 수 있으므로, 준비를 잘해 주세요."}
+{"id": "M20", "variant": "con_search", "round_ids": [1, 2, 5], "answer": "배에 타기 싫다면 길에서 구경하는 편이 낫겠어.", "output": "근거: 1, user, \"연못이 보고 싶지만 배에는 타기 싫어.\"  \n답변: 배에 타기 싫다면 길에서 구경하는 편이 낫겠어."}
+{"id": "M21", "variant": "con_search", "round_ids": [1, 4, 5], "answer": "일반", "output": "근거: 기록없음  \n답변: 일반"}
+{"id": "M22", "variant": "con_search", "round_ids": [1, 5, 10], "answer": "일반", "output": "근거: 기록없음  \n답변: 일반"}
+{"id": "M23", "variant": "con_search", "round_ids": [1, 9, 16], "answer": "일반입니다.", "output": "근거: 기록없음  \n답변: 일반입니다."}
+{"id": "M24", "variant": "con_search", "round_ids": [1, 3, 8], "answer": "과거 대화에 구체적인 시간을 녹아ไว지 않았습니다.", "output": "근거: 기록없음  \n답변: 과거 대화에 구체적인 시간을 녹아ไว지 않았습니다."}
+{"id": "M01", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5], "answer": "과거 대화 내용에는 간식에 대한 정보가 없으므로, 일반입니다.", "output": "근거: 일반  \n답변: 과거 대화 내용에는 간식에 대한 정보가 없으므로, 일반입니다."}
+{"id": "M02", "variant": "con_neighbors", "round_ids": [1, 2, 4, 5, 6, 7], "answer": "사촌은 해솔이니 해솔이라고 부르면 되어.", "output": "근거: 1, user, 내 사촌 이름은 해솔이고 이웃 이름은 도윤이야.  \n답변: 사촌은 해솔이니 해솔이라고 부르면 되어."}
+{"id": "M03", "variant": "con_neighbors", "round_ids": [1, 2, 7, 8, 9, 10], "answer": "친정어머니가 주신 은비녀부터 찾아보면 좋겠어.", "output": "근거: 1, user, 그때 잃어버린 물건은 친정어머니가 주신 은비녀야.  \n답변: 친정어머니가 주신 은비녀부터 찾아보면 좋겠어."}
+{"id": "M04", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "우리가 집에서 기르는 짐승은 회색 토끼야.", "output": "근거: 기록없음  \n답변: 우리가 집에서 기르는 짐승은 회색 토끼야."}
+{"id": "M05", "variant": "con_neighbors", "round_ids": [1, 2, 4, 5, 6, 8, 9, 10], "answer": "대금을 배우려면 먼저 대금 소리가 마음에 드는 걸 구해야 해.", "output": "근거: round1, user, 내가 배우고 싶은 건 글씨 쓰기가 아니라 대금이야.  \n답변: 대금을 배우려면 먼저 대금 소리가 마음에 드는 걸 구해야 해."}
+{"id": "M06", "variant": "con_neighbors", "round_ids": [1, 2, 3, 8, 9, 10], "answer": "장갑의 색상과 안쪽에 있는 별을 확인하면 된다.", "output": "근거: 1, user, 내 장갑은 푸른색이고, 장갑 안쪽에 별을 수놓았어.  \n답변: 장갑의 색상과 안쪽에 있는 별을 확인하면 된다."}
+{"id": "M07", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "은채로 부르면 돼.", "output": "근거: 2, user, \"내가 아까 헷갈렸어. 내 동무는 선희가 아니라 은채야.\"  \n답변: 은채로 부르면 돼."}
+{"id": "M08", "variant": "con_neighbors", "round_ids": [1, 2, 3, 5, 6, 7], "answer": "흰 두루마기를 입을 준비를 해야 해.", "output": "근거: round2, user, 아까 계획을 바꿨어. 저녁엔 흰 두루마기를 입기로 했어.  \n답변: 흰 두루마기를 입을 준비를 해야 해."}
+{"id": "M09", "variant": "con_neighbors", "round_ids": [1, 2, 3, 5, 6, 7], "answer": "서당 마루로 가면 되요.", "output": "근거: round2, user, \"편지는 서당 마루에서 건네기로 바꿨어.\"  \n답변: 서당 마루로 가면 되요."}
+{"id": "M10", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "소나무로 정했으니 \"소나무 무늬\"라고 전하면 돼.", "output": "근거: round2, user, \"도장 무늬는 매화 대신 소나무로 정했어.\"  \n답변: 소나무로 정했으니 \"소나무 무늬\"라고 전하면 돼."}
+{"id": "M11", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "쌀을 사려면 세 되를 사야 하지.", "output": "근거: 1, user, 쌀은 두 되 사다 달라고 했어.  \n근거: 2, user, 손님이 더 오신대서 쌀은 세 되로 바꿔 부탁했어.  \n답변: 쌀을 사려면 세 되를 사야 하지."}
+{"id": "M12", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4], "answer": "호박이 줄어 있는 곳은 어느 집 문 앞이었으니, 천을 둘러 준다면 그 집 문 앞이었을 거야.", "output": "근거: round3, user, 어느 집 문 앞에 호박이 줄지어 있었어.  \n답변: 호박이 줄어 있는 곳은 어느 집 문 앞이었으니, 천을 둘러 준다면 그 집 문 앞이었을 거야."}
+{"id": "M13", "variant": "con_neighbors", "round_ids": [1, 2, 4, 5, 6], "answer": "자네 짐은 내 짐칸 맨 아래에서 찾을 수 있어.", "output": "근거: 1, assistant, 내 짐칸 맨 아래에 자네 짐을 넣어 두기로 하지.  \n답변: 자네 짐은 내 짐칸 맨 아래에서 찾을 수 있어."}
+{"id": "M14", "variant": "con_neighbors", "round_ids": [1, 2, 3, 10, 11], "answer": "내일은 정오에 다리 밑에서 책을 돌려줄 거야.", "output": "근거: 1, assistant, 내일 정오에 다리 밑에서 책을 돌려주겠네.  \n답변: 내일은 정오에 다리 밑에서 책을 돌려줄 거야."}
+{"id": "M15", "variant": "con_neighbors", "round_ids": [1, 2, 9, 10, 11, 13, 14, 15], "answer": "약쑥 한 단을 사 오기로 했어.", "output": "근거: 1, assistant, 자네에게 약쑥 한 단을 사 오기로 하지.  \n답변: 약쑥 한 단을 사 오기로 했어."}
+{"id": "M16", "variant": "con_neighbors", "round_ids": [1, 2, 6, 7, 8, 10, 11], "answer": "해 지기 전에 자네를 데리러 대문으로 오겠네.", "output": "근거: 1, assistant, 해 지기 전에 자네를 데리러 대문으로 오겠네.  \n답변: 해 지기 전에 자네를 데리러 대문으로 오겠네."}
+{"id": "M17", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "사다리의 둘째 디딤대가 부러졌던지 살펴보면 좋습니다.", "output": "근거: 1, user, \"다락에 올라가기가 겁나.\"  \n근거: 2, assistant, \"무슨 일이라도 있었소?\"  \n근거: 2, user, \"지난번에 사다리의 둘째 디딤대가 부러졌거든.\"  \n근거: 4, assistant, \"못이 느슨해졌을 수도 있으니 살펴보게.\"  \n\n답변: 사다리의 둘째 디딤대가 부러졌던지 살펴보면 좋습니다."}
+{"id": "M18", "variant": "con_neighbors", "round_ids": [1, 2, 3, 10, 11, 12], "answer": "교회 앞을 지나는 것은 괜찮겠지만, 어제 지붕 기와가 떨어져 내 앞에 깨진 적이 있으므로 조심해야 해.", "output": "근거: round1, user, 평소엔 교회 앞 길로 가지만 이제는 돌아가려고 해.  \n근거: round2, assistant, 그 길을 조심해야겠군.  \n답변: 교회 앞을 지나는 것은 괜찮겠지만, 어제 지붕 기와가 떨어져 내 앞에 깨진 적이 있으므로 조심해야 해."}
+{"id": "M19", "variant": "con_neighbors", "round_ids": [1, 2, 8, 9, 10, 11, 12], "answer": "우시장 일을 맡기려면 발가락의 상처가 완치되었고, 아이들이 제기차기를 하지 않는 환경이어야 합니다.", "output": "근거: 1, user, 우시장 일을 다시 맡기가 망설여져.  \n근거: 2, user, 지난 장날에 소가 발을 밟아서 아직도 발가락이 아파.  \n근거: 12, user, 동네 아이들이 제기차기를 하고 있었어.  \n답변: 우시장 일을 맡기려면 발가락의 상처가 완치되었고, 아이들이 제기차기를 하지 않는 환경이어야 합니다."}
+{"id": "M20", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "배에 타기 싫다면 길에서 구경하는 편이 낫겠지.", "output": "근거: round1, user, 연못이 보고 싶지만 배에는 타기 싫어.  \n답변: 배에 타기 싫다면 길에서 구경하는 편이 낫겠지."}
+{"id": "M21", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 5, 6], "answer": "일반", "output": "근거: 기록없음  \n답변: 일반"}
+{"id": "M22", "variant": "con_neighbors", "round_ids": [1, 2, 4, 5, 6, 9, 10, 11], "answer": "그 집 주소는 뒤집어 봤자 알 수 없는 곳이었어.", "output": "근거: 기록없음  \n답변: 그 집 주소는 뒤집어 봤자 알 수 없는 곳이었어."}
+{"id": "M23", "variant": "con_neighbors", "round_ids": [1, 2, 8, 9, 10, 15, 16, 17], "answer": "일반", "output": "근거: 기록없음  \n답변: 일반"}
+{"id": "M24", "variant": "con_neighbors", "round_ids": [1, 2, 3, 4, 7, 8, 9], "answer": "과거 대화에서는 만나는 시간을 구체적으로 논의하지 않았습니다.", "output": "근거: 기록없음  \n답변: 과거 대화에서는 만나는 시간을 구체적으로 논의하지 않았습니다."}

@@ -1,0 +1,331 @@
+{
+  "public_retrieval": {
+    "development": {
+      "n": 24,
+      "ranks": {
+        "dense": {
+          "recall_all_at_3": 11,
+          "recall_all_at_5": 16,
+          "recall_all_at_7": 18,
+          "recall_all_at_10": 18
+        },
+        "exchange": {
+          "recall_all_at_3": 13,
+          "recall_all_at_5": 17,
+          "recall_all_at_7": 19,
+          "recall_all_at_10": 19
+        },
+        "lexical_user": {
+          "recall_all_at_3": 11,
+          "recall_all_at_5": 14,
+          "recall_all_at_7": 15,
+          "recall_all_at_10": 15
+        },
+        "lexical_exchange": {
+          "recall_all_at_3": 15,
+          "recall_all_at_5": 17,
+          "recall_all_at_7": 18,
+          "recall_all_at_10": 18
+        },
+        "dense_lexical": {
+          "recall_all_at_3": 13,
+          "recall_all_at_5": 17,
+          "recall_all_at_7": 18,
+          "recall_all_at_10": 18
+        },
+        "exchange_lexical_fusion": {
+          "recall_all_at_3": 16,
+          "recall_all_at_5": 18,
+          "recall_all_at_7": 19,
+          "recall_all_at_10": 19
+        },
+        "three_way": {
+          "recall_all_at_3": 15,
+          "recall_all_at_5": 17,
+          "recall_all_at_7": 18,
+          "recall_all_at_10": 19
+        }
+      },
+      "fixed_eight_context": {
+        "dense8": 18,
+        "fused8": 19,
+        "dense_linked_3": 17,
+        "dense_linked_4": 17,
+        "dense_linked_5": 18,
+        "fused_linked_3": 19,
+        "fused_linked_4": 19,
+        "fused_linked_5": 19
+      }
+    },
+    "heldout": {
+      "n": 48,
+      "ranks": {
+        "dense": {
+          "recall_all_at_3": 25,
+          "recall_all_at_5": 31,
+          "recall_all_at_7": 35,
+          "recall_all_at_10": 41
+        },
+        "exchange": {
+          "recall_all_at_3": 25,
+          "recall_all_at_5": 31,
+          "recall_all_at_7": 35,
+          "recall_all_at_10": 42
+        },
+        "lexical_user": {
+          "recall_all_at_3": 22,
+          "recall_all_at_5": 28,
+          "recall_all_at_7": 30,
+          "recall_all_at_10": 30
+        },
+        "lexical_exchange": {
+          "recall_all_at_3": 26,
+          "recall_all_at_5": 31,
+          "recall_all_at_7": 34,
+          "recall_all_at_10": 35
+        },
+        "dense_lexical": {
+          "recall_all_at_3": 27,
+          "recall_all_at_5": 35,
+          "recall_all_at_7": 36,
+          "recall_all_at_10": 41
+        },
+        "exchange_lexical_fusion": {
+          "recall_all_at_3": 26,
+          "recall_all_at_5": 36,
+          "recall_all_at_7": 38,
+          "recall_all_at_10": 42
+        },
+        "three_way": {
+          "recall_all_at_3": 25,
+          "recall_all_at_5": 35,
+          "recall_all_at_7": 38,
+          "recall_all_at_10": 41
+        }
+      },
+      "fixed_eight_context": {
+        "dense8": 37,
+        "fused8": 40,
+        "dense_linked_3": 34,
+        "dense_linked_4": 35,
+        "dense_linked_5": 36,
+        "fused_linked_3": 37,
+        "fused_linked_4": 38,
+        "fused_linked_5": 39
+      }
+    }
+  },
+  "debug_outputs": {
+    "long_json_truncated": 13,
+    "long_json_total": 21,
+    "compact_verified_source": {
+      "short_fused": 15,
+      "short_narrow": 9,
+      "short_review_fused": 14
+    }
+  },
+  "heldout_reader": {
+    "korean_answerable": {
+      "n": 12,
+      "before": 9,
+      "after": 10
+    },
+    "korean_abstention": {
+      "n": 4,
+      "before": 3,
+      "after": 4
+    },
+    "public_answer_accuracy": {
+      "n": 14,
+      "before": 7,
+      "after": 7
+    },
+    "public_abstention": {
+      "n": 2,
+      "before": 2,
+      "after": 2
+    }
+  },
+  "previous_pass_ids": {
+    "korean_answerable": [
+      "N02",
+      "N03",
+      "N05",
+      "N06",
+      "N08",
+      "N09",
+      "N10",
+      "N13",
+      "N14"
+    ],
+    "korean_abstention": [
+      "N11",
+      "N12",
+      "N16"
+    ],
+    "public": [
+      "09ba9854_abs",
+      "1a1907b4",
+      "1de5cff2",
+      "3249768e",
+      "c6853660",
+      "gpt4_70e84552_abs",
+      "gpt4_93f6379c"
+    ]
+  },
+  "accepted_recovery_ids": [
+    "N04"
+  ],
+  "paired_responses": {
+    "N01": {
+      "previous": "5",
+      "current": "5",
+      "current_source": "retained baseline replay"
+    },
+    "N02": {
+      "previous": "4",
+      "current": "4",
+      "current_source": "retained baseline replay"
+    },
+    "N03": {
+      "previous": "우물 앞으로.",
+      "current": "우물 앞으로.",
+      "current_source": "retained baseline replay"
+    },
+    "N04": {
+      "previous": "UNKNOWN",
+      "current": "내일 해 뜨기 전으로 바뀌었네.",
+      "current_source": "chatbot get_answer"
+    },
+    "N05": {
+      "previous": "작은 솥을 한 개.",
+      "current": "작은 솥을 한 개.",
+      "current_source": "retained baseline replay"
+    },
+    "N06": {
+      "previous": "저녁 종이 울리기 전에 서쪽 나무다리 아래에서.",
+      "current": "저녁 종이 울리기 전에 서쪽 나무다리 아래에서.",
+      "current_source": "retained baseline replay"
+    },
+    "N07": {
+      "previous": "왼쪽 끝의 붉은 세모",
+      "current": "왼쪽 끝의 붉은 세모",
+      "current_source": "retained baseline replay"
+    },
+    "N08": {
+      "previous": "대추차.",
+      "current": "대추차.",
+      "current_source": "retained baseline replay"
+    },
+    "N09": {
+      "previous": "바닥 물기부터 살펴야겠군.",
+      "current": "바닥 물기부터 살펴야겠군.",
+      "current_source": "retained baseline replay"
+    },
+    "N10": {
+      "previous": "다음에는 매듭부터 단단히 확인하세.",
+      "current": "다음에는 매듭부터 단단히 확인하세.",
+      "current_source": "retained baseline replay"
+    },
+    "N11": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "N12": {
+      "previous": "",
+      "current": "",
+      "current_source": "retained baseline replay"
+    },
+    "N13": {
+      "previous": "보리 두 되.",
+      "current": "보리 두 되.",
+      "current_source": "retained baseline replay"
+    },
+    "N14": {
+      "previous": "오른쪽으로.",
+      "current": "오른쪽으로.",
+      "current_source": "retained baseline replay"
+    },
+    "N15": {
+      "previous": "세 개",
+      "current": "그건 이 대화에서 확인하기 어렵군. 다시 알려주겠나?",
+      "current_source": "chatbot get_answer"
+    },
+    "N16": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "gpt4_70e84552_abs": {
+      "previous": "",
+      "current": "",
+      "current_source": "retained baseline replay"
+    },
+    "09ba9854_abs": {
+      "previous": "",
+      "current": "",
+      "current_source": "retained baseline replay"
+    },
+    "c6853660": {
+      "previous": "Increase",
+      "current": "Increase",
+      "current_source": "retained baseline replay"
+    },
+    "b01defab": {
+      "previous": "",
+      "current": "",
+      "current_source": "retained baseline replay"
+    },
+    "a08a253f": {
+      "previous": "3",
+      "current": "3",
+      "current_source": "retained baseline replay"
+    },
+    "4f54b7c9": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "3249768e": {
+      "previous": "Absinthe.",
+      "current": "Absinthe.",
+      "current_source": "retained baseline replay"
+    },
+    "1de5cff2": {
+      "previous": "Veja.",
+      "current": "Veja.",
+      "current_source": "retained baseline replay"
+    },
+    "1a1907b4": {
+      "previous": "Pimm's Cup with a Twist",
+      "current": "Pimm's Cup with a Twist",
+      "current_source": "retained baseline replay"
+    },
+    "75832dbd": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "51a45a95": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "86f00804": {
+      "previous": "UNKNOWN",
+      "current": "UNKNOWN",
+      "current_source": "retained baseline replay"
+    },
+    "gpt4_e414231f": {
+      "previous": "Mountain bike.",
+      "current": "Mountain bike.",
+      "current_source": "retained baseline replay"
+    },
+    "gpt4_93f6379c": {
+      "previous": "\"Page Turners\"",
+      "current": "\"Page Turners\"",
+      "current_source": "retained baseline replay"
+    }
+  }
+}

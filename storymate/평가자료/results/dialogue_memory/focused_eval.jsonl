@@ -1,0 +1,24 @@
+{"id": "M01", "variant": "focused_adjacent", "round_ids": [1, 2, 4], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}
+{"id": "M02", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 6], "cited_round_ids": [], "answer": "해솔이라고 부르면 되지.", "output": "근거: user, \"내 사촌 이름은 해솔이고 이웃 이름은 도윤이야.\"  \n답변: 해솔이라고 부르면 되지."}
+{"id": "M03", "variant": "focused_adjacent", "round_ids": [1, 2, 8, 9], "cited_round_ids": [], "answer": "은비녀부터 찾아보면 될까?", "output": "근거: user, \"그때 잃어버린 물건은 친정어머니가 주신 은비녀야.\"  \n답변: 은비녀부터 찾아보면 될까?"}
+{"id": "M04", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 6], "cited_round_ids": [], "answer": "회색 토끼를 그려 주려고 해요.", "output": "근거: user, \"내가 집에서 기르는 건 누렁 개가 아니라 회색 토끼야.\"  \n답변: 회색 토끼를 그려 주려고 해요."}
+{"id": "M05", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 9], "cited_round_ids": [], "answer": "대금 소리가 마음에 들었나 보군.", "output": "근거: user, \"내가 배우고 싶은 건 글씨 쓰기가 아니라 대금이야.\"  \n답변: 대금 소리가 마음에 들었나 보군."}
+{"id": "M06", "variant": "focused_adjacent", "round_ids": [1, 2, 9], "cited_round_ids": [], "answer": "장갑의 색과 안쪽에 있는 별을 확인하세요.", "output": "근거: user, \"내 장갑은 푸른색이고, 장갑 안쪽에 별을 수놓았어.\"  \n답변: 장갑의 색과 안쪽에 있는 별을 확인하세요."}
+{"id": "M07", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "은채로 부르면 돼.", "output": "근거: user, \"내 동무 이름은 선희야.\" / \"내가 아까 헷갈렸어. 내 동무는 선희가 아니라 은채야.\"  \n답변: 은채로 부르면 돼."}
+{"id": "M08", "variant": "focused_adjacent", "round_ids": [1, 2, 6], "cited_round_ids": [], "answer": "푸른 도포를 준비하면 되요.", "output": "근거: user, \"오늘 저녁엔 푸른 도포를 입을 생각이야.\"  \n답변: 푸른 도포를 준비하면 되요."}
+{"id": "M09", "variant": "focused_adjacent", "round_ids": [1, 2, 6], "cited_round_ids": [], "answer": "서당 마루로 가면 될까?", "output": "근거: user, \"편지를 우물가에서 건네려고 해.\"  \n답변: 서당 마루로 가면 될까?"}
+{"id": "M10", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "매화무늬로 전하면 돼.", "output": "근거: user, \"나는 도장에 매화무늬를 새기고 싶어.\"  \n답변: 매화무늬로 전하면 돼."}
+{"id": "M11", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "두 되가 필요하네.", "output": "근거: user, \"쌀은 두 되 사다 달라고 했어.\"  \n답변: 두 되가 필요하네."}
+{"id": "M12", "variant": "focused_adjacent", "round_ids": [1, 2, 3], "cited_round_ids": [], "answer": "오른쪽 쪽이었어.", "output": "근거: user, \"어느 집 문 앞에 호박이 줄지어 있었어.\"  \n답변: 오른쪽 쪽이었어."}
+{"id": "M13", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 6], "cited_round_ids": [], "answer": "자네 짐은 내 짐칸 맨 아래에서 찾으면 되겠어.", "output": "근거: assistant, \"내 짐칸 맨 아래에 자네 짐을 넣어 두기로 하지.\"  \n답변: 자네 짐은 내 짐칸 맨 아래에서 찾으면 되겠어."}
+{"id": "M14", "variant": "focused_adjacent", "round_ids": [1, 2, 11], "cited_round_ids": [], "answer": "내일 정오에 다리 밑에서 책을 돌려줄게.", "output": "근거: assistant, \"내일 정오에 다리 밑에서 책을 돌려주겠네.\"  \n답변: 내일 정오에 다리 밑에서 책을 돌려줄게."}
+{"id": "M15", "variant": "focused_adjacent", "round_ids": [1, 2, 10, 14], "cited_round_ids": [], "answer": "약쑥 한 단이야.", "output": "근거: assistant, \"자네에게 약쑥 한 단을 사 오기로 하지.\"  \n답변: 약쑥 한 단이야."}
+{"id": "M16", "variant": "focused_adjacent", "round_ids": [1, 2, 7, 11], "cited_round_ids": [], "answer": "해 지기 전에 대문으로 오겠네.", "output": "근거: assistant, \"해 지기 전에 자네를 데리러 대문으로 오겠네.\"  \n답변: 해 지기 전에 대문으로 오겠네."}
+{"id": "M17", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "사다리의 둘째 디딤대가 부러졌는지 살펴보면 좋겠소.", "output": "근거: user, \"지난번에 사다리의 둘째 디딤대가 부러졌거든.\"  \n답변: 사다리의 둘째 디딤대가 부러졌는지 살펴보면 좋겠소."}
+{"id": "M18", "variant": "focused_adjacent", "round_ids": [1, 2, 11], "cited_round_ids": [], "answer": "자네가 하던 대로 가도 괜찮겠어.", "output": "근거: assistant, \"그 길을 피하려는 까닭이 있나?\"  \n답변: 자네가 하던 대로 가도 괜찮겠어."}
+{"id": "M19", "variant": "focused_adjacent", "round_ids": [1, 2, 9, 11], "cited_round_ids": [], "answer": "발가락이 아프고, 줄이 오래되었으므로 우시장 일을 맡기는 것은 어렵겠구나.", "output": "근거: user, \"우시장 일을 다시 맡기가 망설여져.\"  \n답변: 발가락이 아프고, 줄이 오래되었으므로 우시장 일을 맡기는 것은 어렵겠구나."}
+{"id": "M20", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "내 사정을 생각해 길에서 구경하는 편이 낫겠어.", "output": "근거: user, \"예전에 배가 뒤집힌 뒤 물에 들어가는 게 무서워.\"  \n답변: 내 사정을 생각해 길에서 구경하는 편이 낫겠어."}
+{"id": "M21", "variant": "focused_adjacent", "round_ids": [1, 2, 4, 5], "cited_round_ids": [], "answer": "자네 동생은 민수야.", "output": "근거: user, \"내 동생은 민수야.\"  \n답변: 자네 동생은 민수야."}
+{"id": "M22", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 10], "cited_round_ids": [], "answer": "그 집 주소는 뭐라고 했는지 모르겠어.", "output": "근거: user, \"당분간 그 집으로 편지를 보낼 생각이야.\"  \n답변: 그 집 주소는 뭐라고 했는지 모르겠어."}
+{"id": "M23", "variant": "focused_adjacent", "round_ids": [1, 2, 9, 16], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}
+{"id": "M24", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 8], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}

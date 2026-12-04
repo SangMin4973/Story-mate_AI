@@ -1,8 +1,10 @@
 import os
 import logging
+from functools import lru_cache
 from pathlib import Path
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
+from langchain_core.embeddings import Embeddings
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_openai import ChatOpenAI
 
@@ -12,10 +14,16 @@ if OPENAI_API_KEY:
     os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
 
 logger = logging.getLogger(__name__)
-EMBEDDING_MODEL = "bge-m3"
-EMBEDDING_DIR = "embedding_bge_m3"
-METADATA_EMBEDDING_DIR = "embedding_metadata_bge_m3"
-CHUNK_EXPERIMENT_DIR = "chunk_experiments_bge_m3"
+EMBEDDING_PROVIDER = os.getenv("STORYMATE_EMBEDDING_PROVIDER", "ollama").strip().lower()
+SNOWFLAKE_MODEL = "Snowflake/snowflake-arctic-embed-l-v2.0"
+EMBEDDING_MODEL = SNOWFLAKE_MODEL if EMBEDDING_PROVIDER == "snowflake" else "bge-m3"
+EMBEDDING_SUFFIX = "snowflake" if EMBEDDING_PROVIDER == "snowflake" else "bge_m3"
+EMBEDDING_DIR = f"embedding_{EMBEDDING_SUFFIX}"
+METADATA_EMBEDDING_DIR = f"embedding_metadata_{EMBEDDING_SUFFIX}"
+CHUNK_EXPERIMENT_DIR = f"chunk_experiments_{EMBEDDING_SUFFIX}"
+EMBEDDING_SCORE_THRESHOLD = float(os.getenv(
+    "STORYMATE_EMBEDDING_SCORE_THRESHOLD", "0.25" if EMBEDDING_PROVIDER == "snowflake" else "0.5"
+))
 
 
 def normalize_name(value: str) -> str:
@@ -58,7 +66,37 @@ def find_embedding_base_path(
     raise FileNotFoundError(f"임베딩 데이터 경로를 찾을 수 없습니다: {candidate_paths[0]}")
 
 
-def initialize_embeddings() -> OllamaEmbeddings:
+class SnowflakeEmbeddings(Embeddings):
+    def __init__(self, model_path: str, device: str):
+        from sentence_transformers import SentenceTransformer
+
+        self.model = SentenceTransformer(model_path, device=device, local_files_only=True)
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False).tolist()
+
+    @lru_cache(maxsize=512)
+    def _embed_query(self, text: str) -> tuple[float, ...]:
+        vector = self.model.encode(text, prompt_name="query", normalize_embeddings=True, show_progress_bar=False)
+        return tuple(vector.tolist())
+
+    def embed_query(self, text: str) -> list[float]:
+        return list(self._embed_query(text))
+
+
+@lru_cache(maxsize=1)
+def load_snowflake_embeddings(model_path: str, device: str) -> SnowflakeEmbeddings:
+    return SnowflakeEmbeddings(model_path, device)
+
+
+def initialize_embeddings() -> Embeddings:
+    if EMBEDDING_PROVIDER == "snowflake":
+        model_path = os.getenv("STORYMATE_SNOWFLAKE_MODEL_PATH", "").strip()
+        if not model_path or not Path(model_path).is_dir():
+            raise ValueError("Set STORYMATE_SNOWFLAKE_MODEL_PATH to the local Snowflake snapshot.")
+        return load_snowflake_embeddings(model_path, os.getenv("STORYMATE_EMBEDDING_DEVICE", "cpu"))
+    if EMBEDDING_PROVIDER != "ollama":
+        raise ValueError(f"Unsupported embedding provider: {EMBEDDING_PROVIDER}")
     return OllamaEmbeddings(
         model=EMBEDDING_MODEL,
         base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
@@ -68,7 +106,7 @@ def initialize_embeddings() -> OllamaEmbeddings:
 
 def initialize_chroma_db(persist_directory: str | Path, *, create: bool = False) -> Chroma:
     if not create and not (Path(persist_directory) / "chroma.sqlite3").is_file():
-        raise FileNotFoundError(f"BGE-M3 인덱스를 찾을 수 없습니다: {persist_directory}")
+        raise FileNotFoundError(f"{EMBEDDING_MODEL} 인덱스를 찾을 수 없습니다: {persist_directory}")
 
     return Chroma(
         persist_directory=str(persist_directory),
@@ -98,10 +136,10 @@ def fetch_data(retriever, query: str, max_docs: int = 2) -> str:
     return "\n\n".join(results)
 
 def initialize_retriever(db, k: int = 3):
-    """BGE-M3 코사인 유사도로 검색하는 Retriever를 반환합니다."""
+    """선택한 임베딩의 코사인 유사도로 검색합니다."""
     return db.as_retriever(
         search_type="similarity_score_threshold",
-        search_kwargs={"score_threshold": 0.5, "k": k}
+        search_kwargs={"score_threshold": EMBEDDING_SCORE_THRESHOLD, "k": k}
     )
 
 def initialize_llm(temperature: float = 0, *, json_mode: bool = False):
@@ -123,4 +161,18 @@ def initialize_llm(temperature: float = 0, *, json_mode: bool = False):
         llm = ChatOpenAI(model=model or "gpt-4o", temperature=temperature)
         return llm.bind(response_format={"type": "json_object"}) if json_mode else llm
 
-    raise ValueError(f"지원하지 않는 STORYMATE_LLM_PROVIDER입니다: {provider!r} (ollama 또는 openai)")
+    if provider == "transformers":
+        from local_qwen import LocalQwenChatModel
+
+        model_path = os.getenv("STORYMATE_QWEN_MODEL_PATH", "").strip()
+        if not model_path or not Path(model_path).is_dir():
+            raise ValueError("Set STORYMATE_QWEN_MODEL_PATH to the local Qwen3 snapshot.")
+        llm = LocalQwenChatModel(
+            model_path=model_path,
+            device=os.getenv("STORYMATE_LLM_DEVICE", "cpu"),
+            quantization=os.getenv("STORYMATE_QWEN_QUANTIZATION", "none"),
+            max_new_tokens=int(os.getenv("STORYMATE_LLM_MAX_NEW_TOKENS", "256")),
+            temperature=temperature,
+        )
+        return llm.bind(json_mode=True) if json_mode else llm
+    raise ValueError(f"지원하지 않는 STORYMATE_LLM_PROVIDER입니다: {provider!r}")

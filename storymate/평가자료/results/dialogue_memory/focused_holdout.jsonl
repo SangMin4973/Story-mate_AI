@@ -1,0 +1,12 @@
+{"id": "H01", "variant": "focused_adjacent", "round_ids": [1, 2, 5, 6], "cited_round_ids": [], "answer": "옥수수차로 해줄래.", "output": "근거: assistant, \"그럼 자네 몫은 옥수수차로 하지.\"  \n답변: 옥수수차로 해줄래."}
+{"id": "H02", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 11], "cited_round_ids": [], "answer": "달무리로 불러야 해.", "output": "근거: user, \"우리 강아지 이름은 달무리야.\"  \n답변: 달무리로 불러야 해."}
+{"id": "H03", "variant": "focused_adjacent", "round_ids": [1, 2, 9, 19], "cited_round_ids": [], "answer": "그 무늬로 알아보겠네.", "output": "근거: assistant, \"그 무늬로 자네 우산을 알아보겠군.\"  \n답변: 그 무늬로 알아보겠네."}
+{"id": "H04", "variant": "focused_adjacent", "round_ids": [1, 2, 7], "cited_round_ids": [], "answer": "마당에서 만나기로 했지.", "output": "근거: user, \"잔치에선 마당에서 만나자.\"  \n답변: 마당에서 만나기로 했지."}
+{"id": "H05", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 12], "cited_round_ids": [], "answer": "자두는 여덟 개를 사면 좋겠네요.", "output": "근거: assistant, \"그럼 자두는 여덟 개를 사는 걸로 하지.\"  \n답변: 자두는 여덟 개를 사면 좋겠네요."}
+{"id": "H06", "variant": "focused_adjacent", "round_ids": [1, 2, 14], "cited_round_ids": [], "answer": "국화.", "output": "근거: user, \"꽃집이 쉬어서 백합 대신 국화를 전하기로 했어.\"  \n답변: 국화."}
+{"id": "H07", "variant": "focused_adjacent", "round_ids": [1, 2, 6], "cited_round_ids": [], "answer": "내일 첫닭 울 무렵 우물 곁에서 봐 주기로 했지.", "output": "근거: user, \"물동이가 새는데 내일 고쳐 줄 수 있어?\"  \n답변: 내일 첫닭 울 무렵 우물 곁에서 봐 주기로 했지."}
+{"id": "H08", "variant": "focused_adjacent", "round_ids": [1, 2, 8, 11], "cited_round_ids": [], "answer": "보자기 한 장.", "output": "근거: assistant, \"내가 저녁 전에 보자기 한 장을 가져다주겠네.\"  \n답변: 보자기 한 장."}
+{"id": "H09", "variant": "focused_adjacent", "round_ids": [1, 2, 5], "cited_round_ids": [], "answer": "그 골목 끝 문으로 들어가지 말라.", "output": "근거: user, \"골목 끝 문으로 들어가는 건 겁나.\"  \n답변: 그 골목 끝 문으로 들어가지 말라."}
+{"id": "H10", "variant": "focused_adjacent", "round_ids": [1, 2, 10], "cited_round_ids": [], "answer": "길을 잘 알아가자.", "output": "근거: assistant, \"전에 그 길에서 곤란한 일이 있었소?\"  \n답변: 길을 잘 알아가자."}
+{"id": "H11", "variant": "focused_adjacent", "round_ids": [1, 2, 4, 5], "cited_round_ids": [], "answer": "기록없음", "output": "근거: user, \"친구랑 처음 본 연극 이야기를 한참 했어.\"  \n답변: 기록없음"}
+{"id": "H12", "variant": "focused_adjacent", "round_ids": [1, 2, 3, 11], "cited_round_ids": [], "answer": "기록없음", "output": "근거: 없음  \n답변: 기록없음"}

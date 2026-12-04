@@ -1,0 +1,117 @@
+{
+  "local_api": {
+    "answerable": {
+      "n": 10,
+      "previous": 5,
+      "reviewed": 9
+    },
+    "abstention": {
+      "n": 2,
+      "previous": 1,
+      "reviewed": 2
+    },
+    "ordinary": {
+      "n": 3,
+      "previous": 3,
+      "reviewed": 3
+    },
+    "mixed": {
+      "n": 1,
+      "previous": 1,
+      "reviewed": 1
+    }
+  },
+  "local_api_cases": {
+    "R01": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R02": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R03": {
+      "previous": false,
+      "reviewed": true,
+      "note": "사용자의 주문을 챗봇 자신의 주문으로 말하던 오류를 바로잡았다."
+    },
+    "R04": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R05": {
+      "previous": false,
+      "reviewed": true,
+      "note": "빌려주는 화자를 뒤집는 표현을 없앴다."
+    },
+    "R06": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R07": {
+      "previous": false,
+      "reviewed": false,
+      "note": "달 무늬는 맞았으나 손수건 모서리라는 위치를 빠뜨렸다."
+    },
+    "R08": {
+      "previous": false,
+      "reviewed": true,
+      "note": "사용자 취향에 맞게 감을 골랐다."
+    },
+    "R09": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R10": {
+      "previous": false,
+      "reviewed": true,
+      "note": "문턱 설명을 되물음과 묶어 제시한 재실행에서 등불을 제안했다."
+    },
+    "R11": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R12": {
+      "previous": false,
+      "reviewed": true,
+      "note": "정해진 장소가 없으므로 답변을 보류했다."
+    },
+    "R13": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R14": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R15": {
+      "previous": true,
+      "reviewed": true
+    },
+    "R16": {
+      "previous": true,
+      "reviewed": true
+    }
+  },
+  "warm_median_R02_R10_before_linked_target_rerun_seconds": [
+    6.396,
+    8.381
+  ],
+  "linked_target_rerun": "R10",
+  "local_reader_holdout": {
+    "n": 10,
+    "previous_pass": [
+      "H05",
+      "H06"
+    ],
+    "reviewed_pass": [
+      "H01",
+      "H02",
+      "H05",
+      "H06",
+      "H07"
+    ],
+    "unanswerable_previous": 2,
+    "unanswerable_reviewed": 2
+  }
+}
