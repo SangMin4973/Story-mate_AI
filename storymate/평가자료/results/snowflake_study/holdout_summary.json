@@ -1,0 +1,90 @@
+{
+  "by_model": {
+    "hybrid": {
+      "single_fact": {
+        "total": 4,
+        "pass_count": 0
+      },
+      "summary": {
+        "total": 4,
+        "pass_count": 0,
+        "covered": 3,
+        "required": 10
+      },
+      "inference": {
+        "total": 4,
+        "pass_count": 1
+      },
+      "unanswerable": {
+        "total": 4,
+        "pass_count": 0
+      }
+    },
+    "rerank": {
+      "single_fact": {
+        "total": 4,
+        "pass_count": 0
+      },
+      "summary": {
+        "total": 4,
+        "pass_count": 0,
+        "covered": 2,
+        "required": 10
+      },
+      "inference": {
+        "total": 4,
+        "pass_count": 1
+      },
+      "unanswerable": {
+        "total": 4,
+        "pass_count": 1
+      }
+    },
+    "default": {
+      "single_fact": {
+        "total": 4,
+        "pass_count": 0
+      },
+      "summary": {
+        "total": 4,
+        "pass_count": 0,
+        "covered": 3,
+        "required": 10
+      },
+      "inference": {
+        "total": 4,
+        "pass_count": 0
+      },
+      "unanswerable": {
+        "total": 4,
+        "pass_count": 0
+      }
+    }
+  },
+  "paired": {
+    "hybrid -> rerank": {
+      "single_fact 0->0": 4,
+      "summary 0->0": 4,
+      "inference 0->0": 2,
+      "inference 0->1": 1,
+      "inference 1->0": 1,
+      "unanswerable 0->1": 1,
+      "unanswerable 0->0": 3
+    },
+    "default -> hybrid": {
+      "single_fact 0->0": 4,
+      "summary 0->0": 4,
+      "inference 0->0": 3,
+      "inference 0->1": 1,
+      "unanswerable 0->0": 4
+    },
+    "default -> rerank": {
+      "single_fact 0->0": 4,
+      "summary 0->0": 4,
+      "inference 0->0": 3,
+      "inference 0->1": 1,
+      "unanswerable 0->1": 1,
+      "unanswerable 0->0": 3
+    }
+  }
+}

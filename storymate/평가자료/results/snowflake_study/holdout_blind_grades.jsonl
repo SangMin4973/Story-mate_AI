@@ -1,0 +1,16 @@
+{"id":"holdout_fact_01","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"세 답변 모두 땔나무를 설렁탕으로 바꿈."}
+{"id":"holdout_fact_02","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"십오 리가 넘는다는 흥정 내용이 없음."}
+{"id":"holdout_fact_03","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"세 답변 모두 원문에 명시된 세 살을 놓침."}
+{"id":"holdout_fact_04","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"세 답변 모두 월세 일 원을 틀림."}
+{"id":"holdout_summary_01","grades":{"A":{"pass":false,"covered":0,"required":2},"B":{"pass":false,"covered":0,"required":2},"C":{"pass":false,"covered":1,"required":2}},"note":"C는 나가지 말라는 첫 부탁을 반영했으나 일찍 돌아오라는 부탁은 빠뜨림."}
+{"id":"holdout_summary_02","grades":{"A":{"pass":false,"covered":1,"required":2},"B":{"pass":false,"covered":1,"required":2},"C":{"pass":false,"covered":0,"required":2}},"note":"A와 B는 가족 걱정과 발이 멈춘 일을 언급. 학생이 기차 때문에 재촉한 일은 모두 놓침."}
+{"id":"holdout_summary_03","grades":{"A":{"pass":false,"covered":1,"required":3},"B":{"pass":false,"covered":0,"required":3},"C":{"pass":false,"covered":1,"required":3}},"note":"A와 C는 인사동행 육십 전을 언급. 망토 차림 손님의 거절과 전차에 못 탄 사람은 모두 놓침."}
+{"id":"holdout_summary_04","grades":{"A":{"pass":false,"covered":1,"required":3},"B":{"pass":false,"covered":1,"required":3},"C":{"pass":false,"covered":1,"required":3}},"note":"치삼의 술값 걱정은 반복하지만 김첨지의 자랑·추가 주문과 돈을 던진 일은 설명하지 않음."}
+{"id":"holdout_infer_01","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"가난이나 병세를 말하지만 약을 쓰면 병이 재미를 붙인다는 믿음은 모두 빠짐."}
+{"id":"holdout_infer_02","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":true}},"note":"C는 아내에게 변고가 생길까 봐 발이 무거워졌다고 설명."}
+{"id":"holdout_infer_03","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"정거장 앞 인력거꾼의 견제를 모두 놓침."}
+{"id":"holdout_infer_04","grades":{"A":{"pass":true},"B":{"pass":false},"C":{"pass":false}},"note":"A는 돈의 필요와 돈에 손이 가는 자신에 대한 부끄러움의 공존을 설명."}
+{"id":"holdout_unknown_01","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":true}},"note":"C는 직업을 알 수 없다고 명시했다. A는 직업 정보의 한계를 밝히지 않았고 B는 근거 없이 인력거꾼이 아니라고 확정했다."}
+{"id":"holdout_unknown_02","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"A와 B는 탑승 여부를 확인했다고 했고 C는 확인할 수 없는 지연을 사실로 말함."}
+{"id":"holdout_unknown_03","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"세 답변 모두 집주인의 성이나 이름을 지어냄."}
+{"id":"holdout_unknown_04","grades":{"A":{"pass":false},"B":{"pass":false},"C":{"pass":false}},"note":"A는 아이가 죽을 먹지 않았다고 단정. B와 C는 질문을 아내의 음식과 섞고 유보하지 않음."}

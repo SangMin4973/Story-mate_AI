@@ -1,0 +1,113 @@
+{
+  "by_model": {
+    "historical_rerank": {
+      "single_fact": {
+        "total": 39,
+        "pass_count": 34
+      },
+      "summary": {
+        "total": 2,
+        "pass_count": 2,
+        "covered": 4,
+        "required": 4
+      },
+      "inference": {
+        "total": 35,
+        "pass_count": 30
+      },
+      "unanswerable": {
+        "total": 24,
+        "pass_count": 18
+      }
+    },
+    "historical_default": {
+      "single_fact": {
+        "total": 39,
+        "pass_count": 22
+      },
+      "summary": {
+        "total": 2,
+        "pass_count": 1,
+        "covered": 3,
+        "required": 4
+      },
+      "inference": {
+        "total": 35,
+        "pass_count": 27
+      },
+      "unanswerable": {
+        "total": 24,
+        "pass_count": 19
+      }
+    },
+    "local_snowflake_qwen": {
+      "single_fact": {
+        "total": 39,
+        "pass_count": 24
+      },
+      "summary": {
+        "total": 2,
+        "pass_count": 1,
+        "covered": 3,
+        "required": 4
+      },
+      "inference": {
+        "total": 35,
+        "pass_count": 11
+      },
+      "unanswerable": {
+        "total": 24,
+        "pass_count": 7
+      }
+    }
+  },
+  "paired": {
+    "historical_rerank -> local_snowflake_qwen": {
+      "single_fact 1->1": 22,
+      "single_fact 1->0": 12,
+      "single_fact 0->1": 2,
+      "summary 1->1": 1,
+      "summary 1->0": 1,
+      "inference 1->1": 11,
+      "inference 1->0": 19,
+      "inference 0->0": 5,
+      "unanswerable 1->1": 5,
+      "unanswerable 0->1": 2,
+      "unanswerable 1->0": 13,
+      "unanswerable 0->0": 4,
+      "single_fact 0->0": 3
+    },
+    "historical_default -> historical_rerank": {
+      "single_fact 1->1": 20,
+      "single_fact 0->1": 14,
+      "single_fact 1->0": 2,
+      "single_fact 0->0": 3,
+      "summary 0->1": 1,
+      "summary 1->1": 1,
+      "inference 1->1": 24,
+      "inference 0->1": 6,
+      "inference 0->0": 2,
+      "unanswerable 1->1": 17,
+      "unanswerable 0->0": 4,
+      "unanswerable 1->0": 2,
+      "inference 1->0": 3,
+      "unanswerable 0->1": 1
+    },
+    "historical_default -> local_snowflake_qwen": {
+      "single_fact 1->1": 17,
+      "single_fact 0->1": 7,
+      "single_fact 1->0": 5,
+      "summary 0->1": 1,
+      "summary 1->0": 1,
+      "inference 1->1": 9,
+      "inference 0->0": 6,
+      "inference 1->0": 18,
+      "unanswerable 1->1": 6,
+      "unanswerable 0->1": 1,
+      "unanswerable 1->0": 13,
+      "single_fact 0->0": 10,
+      "inference 0->1": 2,
+      "unanswerable 0->0": 4
+    }
+  }
+}

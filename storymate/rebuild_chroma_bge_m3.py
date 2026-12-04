@@ -1,4 +1,4 @@
-"""Re-embed the existing StoryMate chunks with the local BGE-M3 model."""
+"""Re-embed the existing StoryMate chunks with the configured embedding model."""
 
 import sqlite3
 from contextlib import closing
@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import chromadb
 
-from utils import EMBEDDING_DIR, initialize_chroma_db
+from utils import EMBEDDING_DIR, EMBEDDING_MODEL, initialize_chroma_db
 
 STORYMATE_DIR = Path(__file__).resolve().parent
 BATCH_SIZE = 32
@@ -41,7 +41,6 @@ def rebuild_collection(source_file: Path) -> int:
     missing = [index for index, chunk_id in enumerate(data["ids"]) if chunk_id not in existing_ids]
     for offset in range(0, len(missing), BATCH_SIZE):
         batch = missing[offset:offset + BATCH_SIZE]
-        # Chroma embeds these texts with the BGE-M3 function attached in utils.py.
         db.add_texts(
             texts=[data["documents"][index] for index in batch],
             metadatas=[data["metadatas"][index] or {} for index in batch],
@@ -58,7 +57,7 @@ def main():
         raise FileNotFoundError("기존 data/embedding Chroma 인덱스를 찾을 수 없습니다.")
 
     chunk_count = sum(rebuild_collection(source) for source in sources)
-    print(f"BGE-M3 인덱스 {len(sources)}개 준비 완료 ({chunk_count}개 청크).")
+    print(f"{EMBEDDING_MODEL} 인덱스 {len(sources)}개 준비 완료 ({chunk_count}개 청크).")
 
 
 if __name__ == "__main__":

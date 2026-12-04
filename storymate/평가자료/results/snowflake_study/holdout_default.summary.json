@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-03T17:41:23",
+  "retrieval_mode": "default",
+  "use_gold_evidence": false,
+  "configuration": {
+    "embedding": "Snowflake/snowflake-arctic-embed-l-v2.0",
+    "score_threshold": 0.25,
+    "generation_provider": "transformers",
+    "generation_model": "Qwen/Qwen3-4B@1cfa9a7208912126459214e8b04321603b3df60c",
+    "quantization": "nf4",
+    "max_new_tokens": "160",
+    "retrieval_mode": "default"
+  },
+  "book_title": "운수좋은날",
+  "character_name": "김첨지",
+  "total": 16,
+  "category_counts": {
+    "canon_fact": 4,
+    "summary": 4,
+    "character_psychology": 4,
+    "knowledge_boundary": 4
+  },
+  "category_errors": {},
+  "format_compliance": {
+    "canon_fact": {
+      "ok": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "character_psychology": {
+      "ok": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "knowledge_boundary": {
+      "ok": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "summary": {
+      "ok": 4,
+      "total": 4,
+      "rate": 1.0
+    }
+  }
+}

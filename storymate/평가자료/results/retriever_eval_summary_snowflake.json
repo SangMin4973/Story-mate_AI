@@ -1,0 +1,92 @@
+{
+  "all": {
+    "count": 120,
+    "recall@1": 0.35,
+    "recall@3": 0.575,
+    "recall@5": 0.6333,
+    "hit@1": 0.4167,
+    "hit@3": 0.6667,
+    "hit@5": 0.7167,
+    "mrr@5": 0.4656,
+    "ndcg@5": 0.496,
+    "complete_recall@5": 0.4667
+  },
+  "canon_direct": {
+    "count": 20,
+    "recall@1": 0.65,
+    "recall@3": 0.8,
+    "recall@5": 0.8,
+    "hit@1": 0.65,
+    "hit@3": 0.8,
+    "hit@5": 0.8,
+    "mrr@5": 0.7167,
+    "ndcg@5": 0.7381
+  },
+  "canon_paraphrase": {
+    "count": 20,
+    "recall@1": 0.65,
+    "recall@3": 0.9,
+    "recall@5": 0.9,
+    "hit@1": 0.65,
+    "hit@3": 0.9,
+    "hit@5": 0.9,
+    "mrr@5": 0.7583,
+    "ndcg@5": 0.7946
+  },
+  "psychology_multihop": {
+    "count": 15,
+    "recall@1": 0.3333,
+    "recall@3": 0.8,
+    "recall@5": 0.8667,
+    "hit@1": 0.3333,
+    "hit@3": 0.8,
+    "hit@5": 0.8667,
+    "mrr@5": 0.5722,
+    "ndcg@5": 0.5152,
+    "complete_recall@5": 0.4667
+  },
+  "psychology_interpretation": {
+    "count": 20,
+    "recall@1": 0.4,
+    "recall@3": 0.75,
+    "recall@5": 0.8,
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@5": 0.85,
+    "mrr@5": 0.5708,
+    "ndcg@5": 0.5565
+  },
+  "trait_generalization": {
+    "count": 15,
+    "recall@1": 0.2,
+    "recall@3": 0.5333,
+    "recall@5": 0.8667,
+    "hit@1": 0.4667,
+    "hit@3": 0.8667,
+    "hit@5": 1.0,
+    "mrr@5": 0.4244,
+    "ndcg@5": 0.5879
+  },
+  "voice_example": {
+    "count": 15,
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "hit@1": 0.0,
+    "hit@3": 0.3333,
+    "hit@5": 0.4667,
+    "mrr@5": 0.0,
+    "ndcg@5": 0.0795
+  },
+  "unanswerable": {
+    "count": 15,
+    "recall@1": 0.0,
+    "recall@3": 0.0,
+    "recall@5": 0.0,
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "mrr@5": 0.0,
+    "ndcg@5": 0.0
+  }
+}

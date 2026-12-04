@@ -1,0 +1,217 @@
+{
+  "embedding": "Snowflake/snowflake-arctic-embed-l-v2.0",
+  "experiment": "chunk_larger",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "pool_size": 20,
+  "per_doc_k": 5,
+  "final_k": 5,
+  "primary_hit_counts": {
+    "rrf": 81,
+    "rerank": 85
+  },
+  "primary_hit_transitions": {
+    "1->1": 79,
+    "0->1": 6,
+    "1->0": 2,
+    "0->0": 33
+  },
+  "rrf": {
+    "all": {
+      "count": 120,
+      "recall@1": 0.4667,
+      "recall@3": 0.6333,
+      "recall@5": 0.675,
+      "hit@1": 0.5167,
+      "hit@3": 0.7167,
+      "hit@5": 0.7917,
+      "mrr@5": 0.5475,
+      "ndcg@5": 0.5524,
+      "complete_recall@5": 0.3333,
+      "evidence_recall@5": 0.7031746031746031,
+      "evidence_recall_denominator": 105,
+      "complete_recall_hits": 5,
+      "complete_recall_denominator": 15
+    },
+    "canon_direct": {
+      "count": 20,
+      "recall@1": 0.8,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "hit@1": 0.8,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.8917,
+      "ndcg@5": 0.9196
+    },
+    "canon_paraphrase": {
+      "count": 20,
+      "recall@1": 0.75,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "hit@1": 0.75,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.85,
+      "ndcg@5": 0.8881
+    },
+    "psychology_multihop": {
+      "count": 15,
+      "recall@1": 0.7333,
+      "recall@3": 0.8,
+      "recall@5": 0.9333,
+      "hit@1": 0.7333,
+      "hit@3": 0.8,
+      "hit@5": 0.9333,
+      "mrr@5": 0.7889,
+      "ndcg@5": 0.607,
+      "complete_recall@5": 0.3333
+    },
+    "psychology_interpretation": {
+      "count": 20,
+      "recall@1": 0.6,
+      "recall@3": 0.8,
+      "recall@5": 0.9,
+      "hit@1": 0.75,
+      "hit@3": 0.9,
+      "hit@5": 0.95,
+      "mrr@5": 0.7,
+      "ndcg@5": 0.6403
+    },
+    "trait_generalization": {
+      "count": 15,
+      "recall@1": 0.1333,
+      "recall@3": 0.5333,
+      "recall@5": 0.6,
+      "hit@1": 0.2667,
+      "hit@3": 0.7333,
+      "hit@5": 0.8667,
+      "mrr@5": 0.3356,
+      "ndcg@5": 0.4397
+    },
+    "voice_example": {
+      "count": 15,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "hit@1": 0.0667,
+      "hit@3": 0.3333,
+      "hit@5": 0.6,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.1082
+    },
+    "unanswerable": {
+      "count": 15,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0
+    }
+  },
+  "rerank": {
+    "all": {
+      "count": 120,
+      "recall@1": 0.4917,
+      "recall@3": 0.6167,
+      "recall@5": 0.7083,
+      "hit@1": 0.55,
+      "hit@3": 0.6667,
+      "hit@5": 0.775,
+      "mrr@5": 0.5685,
+      "ndcg@5": 0.5832,
+      "complete_recall@5": 0.5333,
+      "evidence_recall@5": 0.7603174603174603,
+      "evidence_recall_denominator": 105,
+      "complete_recall_hits": 8,
+      "complete_recall_denominator": 15
+    },
+    "canon_direct": {
+      "count": 20,
+      "recall@1": 0.85,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "hit@1": 0.85,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.925,
+      "ndcg@5": 0.9446
+    },
+    "canon_paraphrase": {
+      "count": 20,
+      "recall@1": 0.9,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "hit@1": 0.9,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.95,
+      "ndcg@5": 0.9631
+    },
+    "psychology_multihop": {
+      "count": 15,
+      "recall@1": 0.5333,
+      "recall@3": 0.7333,
+      "recall@5": 1.0,
+      "hit@1": 0.6667,
+      "hit@3": 0.7333,
+      "hit@5": 1.0,
+      "mrr@5": 0.6889,
+      "ndcg@5": 0.6442,
+      "complete_recall@5": 0.5333
+    },
+    "psychology_interpretation": {
+      "count": 20,
+      "recall@1": 0.6,
+      "recall@3": 0.75,
+      "recall@5": 0.9,
+      "hit@1": 0.8,
+      "hit@3": 0.85,
+      "hit@5": 0.95,
+      "mrr@5": 0.6908,
+      "ndcg@5": 0.6744
+    },
+    "trait_generalization": {
+      "count": 15,
+      "recall@1": 0.2667,
+      "recall@3": 0.5333,
+      "recall@5": 0.8,
+      "hit@1": 0.3333,
+      "hit@3": 0.7333,
+      "hit@5": 1.0,
+      "mrr@5": 0.4378,
+      "ndcg@5": 0.5383
+    },
+    "voice_example": {
+      "count": 15,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "hit@1": 0.0,
+      "hit@3": 0.0667,
+      "hit@5": 0.2667,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0403
+    },
+    "unanswerable": {
+      "count": 15,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "hit@1": 0.0,
+      "hit@3": 0.0,
+      "hit@5": 0.0,
+      "mrr@5": 0.0,
+      "ndcg@5": 0.0
+    }
+  },
+  "candidate_count_distribution": {
+    "11": 47,
+    "12": 56,
+    "13": 17
+  },
+  "embedding_snapshot": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a",
+  "reranker_snapshot": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+}

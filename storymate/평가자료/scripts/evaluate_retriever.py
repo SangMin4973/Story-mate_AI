@@ -13,12 +13,12 @@ EVAL_DIR = SCRIPT_DIR.parent
 STORYMATE_DIR = EVAL_DIR.parent
 sys.path.insert(0, str(STORYMATE_DIR))
 
-from utils import EMBEDDING_DIR, find_embedding_base_path, initialize_chroma_db  # noqa: E402
+from utils import EMBEDDING_DIR, EMBEDDING_SUFFIX, find_embedding_base_path, initialize_chroma_db  # noqa: E402
 
 DATA_DIR = EVAL_DIR / "data"
 RESULTS_DIR = EVAL_DIR / "results"
 DEFAULT_INPUT = DATA_DIR / "김첨지_검색기_평가셋_v1.xlsx"
-DEFAULT_OUTPUT = RESULTS_DIR / "retriever_eval_results_bge_m3.jsonl"
+DEFAULT_OUTPUT = RESULTS_DIR / f"retriever_eval_results_{EMBEDDING_SUFFIX}.jsonl"
 
 DOC_DB_NAMES = {
     "doc1": "전문_chroma_db",
@@ -361,7 +361,8 @@ def parse_args():
     parser = argparse.ArgumentParser(description="김첨지 검색기 평가 스크립트")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--summary-output", type=Path, default=RESULTS_DIR / "retriever_eval_summary_bge_m3.json")
+    parser.add_argument("--summary-output", type=Path,
+                        default=RESULTS_DIR / f"retriever_eval_summary_{EMBEDDING_SUFFIX}.json")
     parser.add_argument("--book-title", default="운수좋은날")
     parser.add_argument("--character-name", default="김첨지")
     parser.add_argument("--k", type=int, default=5)
@@ -369,7 +370,7 @@ def parse_args():
     parser.add_argument("--k-values", type=int, nargs="+", default=[1, 3, 5])
     parser.add_argument("--limit", type=int)
     parser.add_argument("--include-doc4", action="store_true", help="예상질문(doc4) Chroma DB도 검색 대상에 포함합니다.")
-    parser.add_argument("--embedding-dir-name", help=f"{EMBEDDING_DIR} 대신 사용할 BGE-M3 인덱스 디렉터리 이름입니다.")
+    parser.add_argument("--embedding-dir-name", help=f"{EMBEDDING_DIR} 대신 사용할 인덱스 디렉터리 이름입니다.")
     return parser.parse_args()
 
 

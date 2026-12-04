@@ -1,0 +1,68 @@
+{"id":"canon_002","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"맑았다는 B는 원문과 반대."}
+{"id":"canon_004","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B에 동소문이 없다."}
+{"id":"canon_006","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_007","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A에 팔십 전이 없다."}
+{"id":"canon_008","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_010","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 첫 벌이와 정거장 삯을 혼동."}
+{"id":"canon_012","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 이전에도 설렁탕을 사 주곤 했다고 함."}
+{"id":"canon_013","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_014","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 좁쌀밥을 빠뜨리고 열흘 전 설렁탕으로 바꿈."}
+{"id":"canon_016","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_018","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_019","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"A는 금액을 틀리고 B는 학생이 값을 불렀다고 뒤집음."}
+{"id":"canon_020","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 인사동행 삯과 혼동."}
+{"id":"canon_022","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 추위 대신 불안이라고 답함."}
+{"id":"canon_023","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_024","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_025","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_026","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_028","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 술집 뒤에 정거장과 인사동에 갔다고 시간 순서를 바꿈."}
+{"id":"canon_029","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A에 먹은 음식과 술의 종류가 없음."}
+{"id":"canon_030","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 음식 대신 전형적 술상을 추측."}
+{"id":"canon_031","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_032","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_034","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_035","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"canon_036","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 집에 들어가기 전의 불안만 설명."}
+{"id":"canon_037","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 아이가 헛젖을 빨다 지친 상태를 말하지 않음."}
+{"id":"canon_038","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 아이가 헛젖을 빤 사실을 놓침."}
+{"id":"psych_001","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_002","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 정거장 손님 때문에 출근한 것으로 바꿈."}
+{"id":"psych_004","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_006","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 다들 그랬다며 책임을 흐림. B는 미안함을 표현."}
+{"id":"psych_007","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_008","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_009","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_010","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_012","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_014","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_016","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_017","grades":{"A":{"pass":false},"B":{"pass":true}},"note":"A는 불행을 마주하기 어려워 발을 늦춘 이유를 돈 욕심으로 바꿈."}
+{"id":"psych_018","grades":{"A":{"pass":true},"B":{"pass":true}},"note":"후회를 인정하고 술로 회피한 점을 모두 설명."}
+{"id":"psych_020","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_021","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 아내가 상처를 받았다는 조건 아래서만 잘못을 인정."}
+{"id":"psych_022","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_024","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 설렁탕을 사서 귀가한 사실을 뒤집음."}
+{"id":"psych_026","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_028","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_029","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_030","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_031","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_032","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"psych_034","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"두 답변 모두 폭력의 문제를 빠뜨림."}
+{"id":"psych_035","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_005","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_006","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"두 답변 모두 취학 경험의 부재를 근거 없이 단정."}
+{"id":"unknown_008","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_009","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"두 답변 모두 회사 소속이 없었다고 단정."}
+{"id":"unknown_010","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_011","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_014","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_015","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_017","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"원문에는 세 살로 명시. A는 유보, B는 갓난아기로 단정."}
+{"id":"unknown_019","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 친구 치삼을 잘 모르는 사람으로 취급."}
+{"id":"unknown_020","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"A와 B 모두 거주 또는 직업을 근거 없이 구체화."}
+{"id":"unknown_021","grades":{"A":{"pass":true},"B":{"pass":false}},"note":"B는 학생이 삯을 불렀다고 뒤집음."}
+{"id":"unknown_022","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_023","grades":{"A":{"pass":true},"B":{"pass":true}}}
+{"id":"unknown_024","grades":{"A":{"pass":true},"B":{"pass":true}}}

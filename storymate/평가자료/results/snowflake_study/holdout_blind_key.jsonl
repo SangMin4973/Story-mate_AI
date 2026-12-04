@@ -1,0 +1,16 @@
+{"id": "holdout_fact_01", "question_type": "single_fact", "models": {"A": "hybrid", "B": "rerank", "C": "default"}}
+{"id": "holdout_fact_02", "question_type": "single_fact", "models": {"A": "rerank", "B": "hybrid", "C": "default"}}
+{"id": "holdout_fact_03", "question_type": "single_fact", "models": {"A": "default", "B": "rerank", "C": "hybrid"}}
+{"id": "holdout_fact_04", "question_type": "single_fact", "models": {"A": "rerank", "B": "hybrid", "C": "default"}}
+{"id": "holdout_summary_01", "question_type": "summary", "models": {"A": "hybrid", "B": "rerank", "C": "default"}}
+{"id": "holdout_summary_02", "question_type": "summary", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_summary_03", "question_type": "summary", "models": {"A": "rerank", "B": "default", "C": "hybrid"}}
+{"id": "holdout_summary_04", "question_type": "summary", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_infer_01", "question_type": "inference", "models": {"A": "rerank", "B": "default", "C": "hybrid"}}
+{"id": "holdout_infer_02", "question_type": "inference", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_infer_03", "question_type": "inference", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_infer_04", "question_type": "inference", "models": {"A": "hybrid", "B": "default", "C": "rerank"}}
+{"id": "holdout_unknown_01", "question_type": "unanswerable", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_unknown_02", "question_type": "unanswerable", "models": {"A": "rerank", "B": "hybrid", "C": "default"}}
+{"id": "holdout_unknown_03", "question_type": "unanswerable", "models": {"A": "default", "B": "hybrid", "C": "rerank"}}
+{"id": "holdout_unknown_04", "question_type": "unanswerable", "models": {"A": "rerank", "B": "hybrid", "C": "default"}}

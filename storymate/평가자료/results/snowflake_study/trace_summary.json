@@ -1,0 +1,15 @@
+{
+  "answer_count": 200,
+  "format_pass": 185,
+  "prompts_with_repeated_text_within_document_group": 194,
+  "question_types": {
+    "single_fact": 57,
+    "summary": 4,
+    "inference": 90,
+    "unanswerable": 49
+  },
+  "planned_scene_partitions": {
+    "development": 175,
+    "validation": 25
+  }
+}

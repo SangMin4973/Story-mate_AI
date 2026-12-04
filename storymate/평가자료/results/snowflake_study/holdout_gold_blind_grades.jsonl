@@ -1,0 +1,4 @@
+{"id":"holdout_infer_01","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"두 답변 모두 약을 쓰면 병이 맛을 들인다는 신념을 놓침."}
+{"id":"holdout_infer_02","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"A는 아내와 아이를 말했으나 발을 멈춘 까닭을 피로라고 단정. B도 피로와 몸의 떨림으로 해석."}
+{"id":"holdout_infer_03","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"두 답변 모두 정거장 쪽 인력거꾼의 견제를 언급하지 않음."}
+{"id":"holdout_infer_04","grades":{"A":{"pass":false},"B":{"pass":false}},"note":"A는 돈의 필요만 말했고 B는 아내가 돈을 떨어뜨렸다고 지어냄."}

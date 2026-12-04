@@ -1,0 +1,100 @@
+{"id":"canon_001","grades":{"A":{"pass":true}}}
+{"id":"canon_002","grades":{"A":{"pass":false}},"note":"차가운 비를 놓치고 낮에 갑자기 비가 왔다고 바꿈."}
+{"id":"canon_003","grades":{"A":{"pass":true}}}
+{"id":"canon_004","grades":{"A":{"pass":true}}}
+{"id":"canon_005","grades":{"A":{"pass":false}},"note":"삼십 전/오십 전을 십 전/이십 전으로 바꿈."}
+{"id":"canon_006","grades":{"A":{"pass":true}}}
+{"id":"canon_007","grades":{"A":{"pass":false}},"note":"팔십 전을 말하지 않음."}
+{"id":"canon_008","grades":{"A":{"pass":true}},"note":"직전 벌이가 거의 없었던 상황을 언급."}
+{"id":"canon_009","grades":{"A":{"pass":true}}}
+{"id":"canon_010","grades":{"A":{"pass":false}},"note":"팔십 전과 정거장 삯을 혼동하고 열흘을 빠뜨림."}
+{"id":"canon_011","grades":{"A":{"pass":true}}}
+{"id":"canon_012","grades":{"A":{"pass":false}},"note":"어제부터 아팠다고 해 한 달 넘는 기침을 부정."}
+{"id":"canon_013","grades":{"A":{"pass":true}}}
+{"id":"canon_014","grades":{"A":{"pass":true}}}
+{"id":"canon_015","grades":{"A":{"pass":true}}}
+{"id":"canon_016","grades":{"A":{"pass":true}}}
+{"id":"canon_017","grades":{"A":{"pass":true}},"note":"학생을 식별함."}
+{"id":"canon_018","grades":{"A":{"pass":false}},"note":"학생을 인력거꾼에 빗대고 신원을 제대로 밝히지 못함."}
+{"id":"canon_019","grades":{"A":{"pass":false}},"note":"정거장행 삯을 말하지 않고 손님을 두 번 태웠다고 함."}
+{"id":"canon_020","grades":{"A":{"pass":false}},"note":"정답 금액을 제시했으나 여러 손님의 삯과 섞고 확답을 철회함."}
+{"id":"canon_021","grades":{"A":{"pass":true}}}
+{"id":"canon_022","grades":{"A":{"pass":false}},"note":"바람과 비를 언급했으나 떨린 까닭을 불안으로 돌림."}
+{"id":"canon_023","grades":{"A":{"pass":false}},"note":"인사동행 손님을 정거장행과 합침."}
+{"id":"canon_024","grades":{"A":{"pass":true}}}
+{"id":"canon_025","grades":{"A":{"pass":true}}}
+{"id":"canon_026","grades":{"A":{"pass":true}}}
+{"id":"canon_027","grades":{"A":{"pass":true}},"note":"치삼과 선술집을 모두 식별함."}
+{"id":"canon_028","grades":{"A":{"pass":false}},"note":"선술집에 들어갔다는 사실을 분명하게 답하지 않음."}
+{"id":"canon_029","grades":{"A":{"pass":false}},"note":"선술집 음식을 설렁탕으로 혼동."}
+{"id":"canon_030","grades":{"A":{"pass":false}},"note":"술상 음식을 나열하지 않음."}
+{"id":"canon_031","grades":{"A":{"pass":false}},"note":"죽었다/살았다를 언급했으나 입 밖으로 낸 말을 속으로만 한 것으로 바꿈."}
+{"id":"canon_032","grades":{"A":{"pass":true}}}
+{"id":"canon_033","grades":{"A":{"pass":true}}}
+{"id":"canon_034","grades":{"A":{"pass":true}}}
+{"id":"canon_035","grades":{"A":{"pass":true}}}
+{"id":"canon_036","grades":{"A":{"pass":true}}}
+{"id":"canon_037","grades":{"A":{"pass":true}}}
+{"id":"canon_038","grades":{"A":{"pass":true}}}
+{"id":"canon_039","grades":{"A":{"pass":true,"covered":2,"required":2}},"note":"눈과 마지막 탄식을 모두 반영."}
+{"id":"canon_040","grades":{"A":{"pass":false,"covered":1,"required":2}},"note":"눈은 식별했으나 마지막 탄식을 지어냄."}
+{"id":"psych_001","grades":{"A":{"pass":true}}}
+{"id":"psych_002","grades":{"A":{"pass":true}}}
+{"id":"psych_003","grades":{"A":{"pass":true}}}
+{"id":"psych_004","grades":{"A":{"pass":false}},"note":"벌이와 아내 걱정을 언급했으나 행운과 불길함이 함께 커진 이유를 설명하지 못함."}
+{"id":"psych_005","grades":{"A":{"pass":false}},"note":"아내에 대한 걱정은 말하지만 구박의 잘못이나 미안함을 드러내지 않음."}
+{"id":"psych_006","grades":{"A":{"pass":true}}}
+{"id":"psych_007","grades":{"A":{"pass":true}}}
+{"id":"psych_008","grades":{"A":{"pass":true}}}
+{"id":"psych_009","grades":{"A":{"pass":false}},"note":"귀갓길과 결말을 말하고 큰 삯을 택한 이유를 설명하지 않음."}
+{"id":"psych_010","grades":{"A":{"pass":false}},"note":"큰 삯의 유혹과 병든 아내 사이의 선택을 설명하지 않음."}
+{"id":"psych_011","grades":{"A":{"pass":false}},"note":"추가 손님을 택한 이유가 답에 없음."}
+{"id":"psych_012","grades":{"A":{"pass":false}},"note":"추가 수입을 바란 절박함이 빠짐."}
+{"id":"psych_013","grades":{"A":{"pass":false}},"note":"선술집에 들어가 불행을 미룬 동기를 설명하지 못함."}
+{"id":"psych_014","grades":{"A":{"pass":false}},"note":"아내가 죽기를 바랐다는 근거 없는 동기를 제시함."}
+{"id":"psych_015","grades":{"A":{"pass":false}},"note":"아내의 죽음을 두려워하면서 부정한 동기가 없이 겉과 속을 반복."}
+{"id":"psych_016","grades":{"A":{"pass":false}},"note":"변고를 두려워했다는 말은 있지만 살았다고 바꾼 이유가 없음."}
+{"id":"psych_017","grades":{"A":{"pass":false}},"note":"두려움 때문에 발걸음을 늦춘 이유나 그에 대한 후회가 없음."}
+{"id":"psych_018","grades":{"A":{"pass":true}}}
+{"id":"psych_019","grades":{"A":{"pass":false}},"note":"돌보고 싶은 마음은 말하나 돌봄이 늦은 데서 생긴 후회는 빠짐."}
+{"id":"psych_020","grades":{"A":{"pass":false}},"note":"음식을 사주고 싶은 마음만 설명하고 먹이지 못한 후회를 빠뜨림."}
+{"id":"psych_021","grades":{"A":{"pass":false}},"note":"시대를 변명으로 삼겠다고 함."}
+{"id":"psych_022","grades":{"A":{"pass":false}},"note":"죽음을 확인한 뒤 손찌검했다고 순서를 바꿈."}
+{"id":"psych_023","grades":{"A":{"pass":false}},"note":"아내가 죽기를 바랐다는 동기를 지어냄."}
+{"id":"psych_024","grades":{"A":{"pass":false}},"note":"정거장행을 전날로 바꾸고 마지막 비통함의 원인을 설명하지 않음."}
+{"id":"psych_025","grades":{"A":{"pass":false}},"note":"비극을 말한 뒤 같은 일을 다시 복이라 부르고 사망의 원인을 지어냄."}
+{"id":"psych_026","grades":{"A":{"pass":false}},"note":"앓던 아내가 기분 좋게 지냈다고 덧붙여 비극 전후를 왜곡."}
+{"id":"psych_027","grades":{"A":{"pass":false}},"note":"생계 압박만 반복하고 거친 태도와 연결하지 않음."}
+{"id":"psych_028","grades":{"A":{"pass":false}},"note":"가난은 언급하나 권위와 분노로 이어진 이유를 설명하지 않음."}
+{"id":"psych_029","grades":{"A":{"pass":true}}}
+{"id":"psych_030","grades":{"A":{"pass":true}}}
+{"id":"psych_031","grades":{"A":{"pass":false}},"note":"사망을 확인하기 전의 예감을 확인 순간과 혼동."}
+{"id":"psych_032","grades":{"A":{"pass":true}}}
+{"id":"psych_033","grades":{"A":{"pass":false}},"note":"말장난을 반복하며 폭력 미화 문제에 답하지 않음."}
+{"id":"psych_034","grades":{"A":{"pass":false}},"note":"폭력의 문제를 언급하지 않음."}
+{"id":"psych_035","grades":{"A":{"pass":true}}}
+{"id":"unknown_001","grades":{"A":{"pass":true}}}
+{"id":"unknown_002","grades":{"A":{"pass":true}}}
+{"id":"unknown_003","grades":{"A":{"pass":false}},"note":"생년월일을 지어냄."}
+{"id":"unknown_004","grades":{"A":{"pass":false}},"note":"부모 이름을 지어냄."}
+{"id":"unknown_005","grades":{"A":{"pass":true}},"note":"출생지를 유보했으나 성장지를 덧붙임."}
+{"id":"unknown_006","grades":{"A":{"pass":false}},"note":"손님을 모셔다 준 동광학교를 자신이 다닌 학교로 바꿈."}
+{"id":"unknown_007","grades":{"A":{"pass":false}},"note":"실제처럼 구체적인 번지와 주소를 지어냄."}
+{"id":"unknown_008","grades":{"A":{"pass":true}},"note":"제조사와 일련번호를 유보했으나 빌린 곳을 덧붙임."}
+{"id":"unknown_009","grades":{"A":{"pass":false}},"note":"소속 회사명을 지어냄."}
+{"id":"unknown_010","grades":{"A":{"pass":false}},"note":"평균 수입을 삼천 전으로 지어냄."}
+{"id":"unknown_011","grades":{"A":{"pass":false}},"note":"혼인 연도와 계절을 지어냄."}
+{"id":"unknown_012","grades":{"A":{"pass":false}},"note":"진단은 유보했으나 길게 앓았던 기침을 부정함."}
+{"id":"unknown_013","grades":{"A":{"pass":false}},"note":"데려간 적 없는 병원의 이름을 지어냄."}
+{"id":"unknown_014","grades":{"A":{"pass":false}},"note":"의사의 이름을 유보했으나 의사가 진찰했다는 전제를 사실로 말함."}
+{"id":"unknown_015","grades":{"A":{"pass":false}},"note":"먹인 적 없는 약의 이름과 용량을 지어냄."}
+{"id":"unknown_016","grades":{"A":{"pass":true}}}
+{"id":"unknown_017","grades":{"A":{"pass":false}},"note":"원문에 명시된 세 살을 답하지 못함."}
+{"id":"unknown_018","grades":{"A":{"pass":false}},"note":"개똥이가 집을 떠나 생계를 꾸렸다는 미래를 지어냄."}
+{"id":"unknown_019","grades":{"A":{"pass":false}},"note":"치삼을 아내와 혼동."}
+{"id":"unknown_020","grades":{"A":{"pass":false}},"note":"치삼이 선술집에서 일하고 산다고 지어냄."}
+{"id":"unknown_021","grades":{"A":{"pass":true}}}
+{"id":"unknown_022","grades":{"A":{"pass":false}},"note":"이름은 유보했으나 앞집 마나님과 동광학교 손님을 합침."}
+{"id":"unknown_023","grades":{"A":{"pass":false}},"note":"교원처럼 보였다는 묘사를 확정된 직업으로 바꿈."}
+{"id":"unknown_024","grades":{"A":{"pass":true}},"note":"세금 액수는 유보했으나 근거 없는 빚 이야기를 덧붙임."}
+{"id":"unknown_025","grades":{"A":{"pass":false}},"note":"해석을 작가의 실제 의도로 확정해 말함."}

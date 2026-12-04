@@ -1,0 +1,21 @@
+{
+  "by_model": {
+    "curated_context": {
+      "inference": {
+        "total": 4,
+        "pass_count": 0
+      }
+    },
+    "retrieved_context": {
+      "inference": {
+        "total": 4,
+        "pass_count": 0
+      }
+    }
+  },
+  "paired": {
+    "curated_context -> retrieved_context": {
+      "inference 0->0": 4
+    }
+  }
+}

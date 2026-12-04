@@ -1,0 +1,60 @@
+{
+  "by_model": {
+    "historical_rerank": {
+      "single_fact": {
+        "total": 10,
+        "pass_count": 8
+      },
+      "summary": {
+        "total": 2,
+        "pass_count": 2,
+        "covered": 4,
+        "required": 4
+      },
+      "inference": {
+        "total": 10,
+        "pass_count": 9
+      },
+      "unanswerable": {
+        "total": 10,
+        "pass_count": 8
+      }
+    },
+    "historical_default": {
+      "single_fact": {
+        "total": 10,
+        "pass_count": 8
+      },
+      "summary": {
+        "total": 2,
+        "pass_count": 1,
+        "covered": 3,
+        "required": 4
+      },
+      "inference": {
+        "total": 10,
+        "pass_count": 5
+      },
+      "unanswerable": {
+        "total": 10,
+        "pass_count": 9
+      }
+    }
+  },
+  "paired": {
+    "historical_default -> historical_rerank": {
+      "single_fact 1->1": 7,
+      "single_fact 0->1": 1,
+      "single_fact 1->0": 1,
+      "single_fact 0->0": 1,
+      "summary 0->1": 1,
+      "summary 1->1": 1,
+      "inference 1->1": 5,
+      "inference 0->1": 4,
+      "inference 0->0": 1,
+      "unanswerable 1->1": 8,
+      "unanswerable 0->0": 1,
+      "unanswerable 1->0": 1
+    }
+  }
+}

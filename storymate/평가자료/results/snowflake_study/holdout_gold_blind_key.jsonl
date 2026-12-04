@@ -1,0 +1,4 @@
+{"id": "holdout_infer_01", "question_type": "inference", "models": {"A": "curated_context", "B": "retrieved_context"}}
+{"id": "holdout_infer_02", "question_type": "inference", "models": {"A": "curated_context", "B": "retrieved_context"}}
+{"id": "holdout_infer_03", "question_type": "inference", "models": {"A": "curated_context", "B": "retrieved_context"}}
+{"id": "holdout_infer_04", "question_type": "inference", "models": {"A": "retrieved_context", "B": "curated_context"}}
